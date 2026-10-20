@@ -42,12 +42,15 @@ assert(Math.abs(rectangle.x-130)<1e-6,'Connection must end at frame perimeter');
 const corner=boundary({left:0,top:0,width:100,height:100},{x:150,y:150},false,20);
 assert(Math.abs(Math.hypot(corner.x-80,corner.y-80)-20)<1e-6,'Diagonal connection must end at rounded corner');
 const root=new URL('./dist/',import.meta.url);
+const homepageFavicon=(await readFile(new URL('index.html',root),'utf8')).match(/<link\b[^>]*rel="icon"[^>]*>/)[0];
 const sitemap=await readFile(new URL('sitemap.xml',root),'utf8');
 const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 assert.equal(urls.length,2*(services.length+3));
 for(const url of urls){
  const path=new URL(url).pathname;const lang=path.split('/')[1];const html=await readFile(new URL(path.slice(1)+'index.html',root),'utf8');
  assert(html.includes(`<html lang="${lang}">`),url);
+ assert.equal((html.match(/<link\b[^>]*rel="icon"[^>]*>/g)||[]).length,1,url+' needs exactly one favicon');
+ assert(html.includes(homepageFavicon),url+' must use the homepage favicon');
  assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1,url+' needs one H1');
  assert(html.includes(`<link rel="canonical" href="${url}">`),url);
  assert(html.includes('hreflang="en"')&&html.includes('hreflang="pl"')&&html.includes('hreflang="x-default"'),url);
