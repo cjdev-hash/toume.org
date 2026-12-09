@@ -150,12 +150,12 @@ const storyCopy = {
         "description": "Mapowanie połączeń między ludźmi, procesami, systemami, danymi i zależnościami w firmie, aby projektować zmiany z uwzględnieniem ich szerszego wpływu."
       },
       {
-        "title": "Projektowanie i usprawnianie",
-        "description": "Lepsze procesy, architektura i sposób pracy."
+        "title": "Workflow i pipeline",
+        "description": "Sprawniejsze procesy, przekazywanie pracy i pipeline’y produkcyjne."
       },
       {
-        "title": "Planowanie",
-        "description": "Konkretne rekomendacje, priorytety i kolejne kroki."
+        "title": "Automatyzacja i AI",
+        "description": "Automatyzacja i AI tam, gdzie dają realną przewagę operacyjną."
       },
       {
         "title": "Wsparcie wdrożenia",
@@ -346,12 +346,12 @@ const storyCopy = {
         "description": "Mapping how people, workflows, systems, data and dependencies connect across the business, so changes can be designed with their wider impact in mind."
       },
       {
-        "title": "Design & redesign",
-        "description": "Better workflows, architecture, and ways of working."
+        "title": "Workflows & Pipelines",
+        "description": "Better workflows, handoffs, and production pipelines."
       },
       {
-        "title": "Planning",
-        "description": "Practical recommendations, priorities, and next steps."
+        "title": "Automation & AI",
+        "description": "Automation and AI where they create a real operational advantage."
       },
       {
         "title": "Implementation support",
@@ -447,11 +447,12 @@ function goTo(index,focus=false){
   history.replaceState(null,'',`#${hashes[index]}`);
 }
 function personDisclosure(t){return `<div class="experience-content profile-content" id="krzysztof" hidden>
-        <div class="person-intro"><img src="/ja.png" width="1254" height="1254" loading="lazy" decoding="async" alt="${t.labels.portrait}"><h3>${t.person.title}</h3></div>
+        <div class="person-intro"><img src="/ja.webp" width="800" height="800" loading="lazy" decoding="async" alt="${t.labels.portrait}"><h3>${t.person.title}</h3></div>
         <p class="experience-context">${t.person.description}</p><p class="experience-context">${t.person.supporting}</p><p class="experience-context">${t.person.aside}</p>
         <h3>${t.experienceLabel}</h3><p class="experience-context">${t.experienceIntro}</p><p class="experience-context">${t.experienceMethod}</p>
         <ul>${t.experience.map(item=>`<li><h3>${item.title}</h3><p>${item.description}</p></li>`).join('')}</ul>
         <section class="experience-bridge" aria-labelledby="bridge-title"><h3 id="bridge-title">${t.bridgeTitle}</h3><p>${t.bridgeIntro}</p><ul class="bridge-questions">${t.bridgeQuestions.map(question=>`<li>${question}</li>`).join('')}</ul><p>${t.bridgeConclusion}</p></section>
+        <p class="profile-more"><a class="scene-link" href="/${language}/about/"><span>${language==='pl'?'Pełny profil':'Full profile'}</span><span aria-hidden="true">→</span></a></p>
       </div>`;}
 function render(preserve=false){
   const previous=active;
@@ -481,7 +482,7 @@ function render(preserve=false){
       ${i===6?personDisclosure(t):''}
     </div>
     <div class="scene-info" id="info-${i}">${i===4?`<div class="method-panel"><ol class="method-steps">${t.methodSteps.map((step,index)=>`<li><span class="method-number">0${index+1} /</span><div><h3>${step.title}</h3><p>${step.description}</p></div></li>`).join('')}</ol><p class="method-framework"><strong>UADIR</strong>: ${scene.detail}</p></div>`:i===6?`<div class="engagement-panel">
-      <dl class="consulting-services" aria-label="${scene.kicker}">${t.services.map((service,index)=>`<div><dt><a href="/${language}/${['technology-consulting','technology-audit','systems-process-mapping','technology-consulting','technology-consulting','implementation-support'][index]}/">${service.title}</a></dt><dd>${service.description}</dd></div>`).join('')}</dl>
+      <dl class="consulting-services" aria-label="${scene.kicker}">${t.services.map((service,index)=>`<div><dt><a href="/${language}/${['technology-consulting','technology-audit','systems-process-mapping','workflows-pipelines','automation-ai','implementation-support'][index]}/">${service.title}</a></dt><dd>${service.description}</dd></div>`).join('')}</dl>
 
     </div>`:`<figure class="diagram">${diagram(i,t.labels)}</figure>`}</div>
   </section>`).join('');

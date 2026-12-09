@@ -1,3 +1,4 @@
+import {entityGraph} from './seo-entities.mjs';
 import {renderViewer} from './viewer-build.mjs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import vm from 'node:vm';
@@ -8,27 +9,31 @@ export async function buildSeo(output){
  const source=await readFile(new URL('./alternative.js',import.meta.url),'utf8');
  const story=JSON.parse(source.slice(source.indexOf('{'),source.indexOf('\nconst svg')).trim().replace(/;$/,''));
  const shell=await readFile(new URL('./alternative.html',import.meta.url),'utf8');
- const favicon=shell.match(/<link\b[^>]*rel="icon"[^>]*>/)?.[0];
- if(!favicon)throw new Error('Homepage favicon is required for all localized pages.');
+ const favicon='<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">';
+ if(!shell.includes(favicon))throw new Error('Homepage icons must match the icons used on all localized pages.');
+ const year=new Date().getFullYear();
  const app=await readFile(new URL('./app.js',import.meta.url),'utf8');
  const formCopy=JSON.parse(app.slice(app.indexOf('{'),app.indexOf("\nlet language='en'")).trim().replace(/;$/,''));
  const urls=[];
  function servicesMenu(lang){return `<details class="services-menu"><summary>${lang==='pl'?'Co robię':'What I do'}<span aria-hidden="true">⌄</span></summary><nav class="services-popup" aria-label="${lang==='pl'?'Usługi':'Services'}">${services.map(service=>`<a href="/${lang}/${service.slug}/">${service[lang].name}</a>`).join('')}</nav></details>`;}
  function languageLinks(html,lang,slug=''){
-  return html.replace(/<button type="button" data-lang="(en|pl)" aria-pressed="(?:true|false)">(EN|PL)<\/button>/g,(_all,code,label)=>`<a href="/${code}/${slug}" lang="${code}" ${code===lang?'aria-current="page"':''}>${label}</a>`);
+  html=html.replace(/<button type="button" data-lang="(en|pl)" aria-pressed="(?:true|false)">(EN|PL)<\/button>/g,(_all,code,label)=>`<a href="/${code}/${slug}" lang="${code}" ${code===lang?'aria-current="page"':''}>${label}</a>`);
+  return html.replace('<div class="languages" aria-label="Language">',`<div class="languages" aria-label="${lang==='pl'?'Język':'Language'}">`);
  }
  function links(lang,slug=''){
   return `<link rel="canonical" href="${origin}/${lang}/${slug}"><link rel="alternate" hreflang="en" href="${origin}/en/${slug}"><link rel="alternate" hreflang="pl" href="${origin}/pl/${slug}"><link rel="alternate" hreflang="x-default" href="${origin}/en/${slug}">`;
  }
- function schema(lang,name,url,service=false){
-  return JSON.stringify({'@context':'https://schema.org','@graph':[
-   {'@type':'Person','@id':origin+'/#person',name:'Krzysztof Dębski',url:origin+`/${lang}/about/`,jobTitle:lang==='pl'?'Doradca technologiczny':'Technology consultant',email:'hello@toume.org'},
-   {'@type':'WebSite','@id':origin+'/#website',name:'toumé',url:origin+'/',inLanguage:['en','pl']},
-   {'@type':service?'Service':'WebPage',name,url,...(service?{provider:{'@id':origin+'/#person'}}:{inLanguage:lang,isPartOf:{'@id':origin+'/#website'}})}
-  ]}).replaceAll('<','\\u003c');
- }
- function header(lang,slug){return `<header class="story-header"><a class="logo" href="/${lang}/"><img src="/logo/logo_transp_small.png" width="512" height="121" alt="toumé"></a><div class="header-right"><nav aria-label="${lang==='pl'?'Język':'Language'}"><a href="/en/${slug}" lang="en" ${lang==='en'?'aria-current="page"':''}>EN</a> / <a href="/pl/${slug}" lang="pl" ${lang==='pl'?'aria-current="page"':''}>PL</a></nav>${servicesMenu(lang)}<a href="/${lang}/contact/">${lang==='pl'?'Porozmawiajmy':'Let’s talk'} ↗</a></div></header>`;}
- async function save(lang,slug,html){const path=`${lang}/${slug}`;await mkdir(new URL(path,output),{recursive:true});await writeFile(new URL(path+'index.html',output),html);urls.push(origin+'/'+path);}
+ function schema(lang,name,url,service=false,description=''){return entityGraph(lang,name,url,service,description);}
+ function header(lang,slug){return `<header class="story-header"><a class="logo" href="/${lang}/"><img src="/logo/logo_transp_small.png" width="512" height="121" alt="toumé"></a><div class="header-right"><div class="languages" aria-label="${lang==='pl'?'Język':'Language'}"><a href="/en/${slug}" lang="en" ${lang==='en'?'aria-current="page"':''}>EN</a><span>/</span><a href="/pl/${slug}" lang="pl" ${lang==='pl'?'aria-current="page"':''}>PL</a></div>${servicesMenu(lang)}<a href="/${lang}/contact/">${lang==='pl'?'Porozmawiajmy':'Let’s talk'} ↗</a></div></header>`;}
+ async function save(lang,slug,html){
+  const title=html.match(/<title>(.*?)<\/title>/)[1];
+  const description=html.match(/<meta name="description" content="([^"]*)"/)[1];
+  html=html.replace(/<meta property="og:[^"]+" content="[^"]*">/g,'');
+  const social=`<meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${origin}/${lang}/${slug}"><meta property="og:type" content="website"><meta property="og:site_name" content="toumé"><meta property="og:locale" content="${lang==='pl'?'pl_PL':'en_US'}"><meta property="og:locale:alternate" content="${lang==='pl'?'en_US':'pl_PL'}"><meta property="og:image" content="${origin}/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="toumé — ${lang==='pl'?'doradztwo technologiczne':'technology consulting'}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${description}"><meta name="twitter:image" content="${origin}/og-image.png">`;
+  html=html.replace('</head>',social+'</head>');
+  html=html.replace('<meta charset="UTF-8">','<meta charset="utf-8">').replace('<meta charset="utf-8">','<meta charset="utf-8"><link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>');
+  if(!html.includes('application/ld+json'))html=html.replace('</head>',`<script type="application/ld+json">${schema(lang,title.replaceAll('&amp;','&'),origin+'/'+lang+'/'+slug,false,description.replaceAll('&amp;','&'))}</script></head>`);
+  const path=`${lang}/${slug}`;await mkdir(new URL(path,output),{recursive:true});await writeFile(new URL(path+'index.html',output),html);urls.push(origin+'/'+path);}
  function serviceContent(service,lang){
   const sections=service[lang].sections;
   if(service.slug==='implementation-support'){
@@ -133,7 +138,22 @@ export async function buildSeo(output){
   const item=([heading,copy],className,index)=>`<section class="${className}">${index===undefined?'':`<span class="content-index" aria-hidden="true">${String(index).padStart(2,'0')}</span>`}<h2>${escape(heading)}</h2><p>${escape(copy)}</p></section>`;
   return `<div class="service-content">${item(sections[0],'content-intro')}<div class="content-grid">${sections.slice(1,featureIndex).map((section,index)=>item(section,'content-topic',index+1)).join('')}</div>${item(sections[featureIndex],'content-feature')}${featureIndex<sections.length-1?`<div class="content-notes">${sections.slice(featureIndex+1).map(section=>item(section,'content-note')).join('')}</div>`:''}</div>`;
  }
- function page(lang,slug,data,body,service=false){return `<!doctype html><html lang="${lang}"><head>${favicon}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#201e1b"><title>${escape(data.title)}</title><meta name="description" content="${escape(data.intro)}">${links(lang,slug)}<meta property="og:title" content="${escape(data.title)}"><meta property="og:description" content="${escape(data.intro)}"><meta property="og:url" content="${origin}/${lang}/${slug}"><meta property="og:type" content="website"><link rel="stylesheet" href="/alternative.css"><link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/seo.css">${service?'<link rel="stylesheet" href="/viewers.css"><script type="module" src="/viewers.js"></script>':''}<script src="/brand.js" defer></script><script src="/seo.js" defer></script><script src="/navigation.js" defer></script><script type="application/ld+json">${schema(lang,data.h1,origin+'/'+lang+'/'+slug,service)}</script></head><body class="seo-page"><a class="skip" href="#content">${lang==='pl'?'Przejdź do treści':'Skip to content'}</a>${header(lang,slug)}<main id="content" class="service-page${service?' has-service-content':''}${slug==='technology-consulting/'?' consulting-page':slug==='technology-audit/'?' audit-page':slug==='systems-process-mapping/'?' systems-page':''}"><p class="scene-kicker">${escape(data.name||(lang==='pl'?'O mnie':'About me'))}</p><h1>${data.h1}</h1><p class="service-lead">${data.intro}</p>${service?renderViewer(slug.replace(/\/$/,''),lang):''}${body}<section class="service-section service-cta"><h2>${lang==='pl'?'Zacznijmy od rozmowy':'Start with a conversation'}</h2><p>${lang==='pl'?'Opowiedz o celu, obecnym sposobie pracy i decyzji, przed którą stoisz. Zakres i rezultat ustalimy przed rozpoczęciem pracy.':'Tell me about your goal, current way of working and the decision you are facing. We agree on scope and deliverables before work begins.'}</p><a class="scene-link" href="/${lang}/contact/">${lang==='pl'?'Porozmawiajmy':'Let’s talk'} ↗</a></section></main><footer class="contact-footer"><span>toumé</span><a href="/${lang}/">${lang==='pl'?'Strona główna':'Home'}</a></footer></body></html>`;}
+ function siteFooter(lang){
+  const pl=lang==='pl';
+  return `<footer class="site-footer"><div class="footer-brand"><a class="footer-home" href="/${lang}/">toumé</a><p>${escape(formCopy[lang].footerLine)}</p><a href="mailto:hello@toume.org">hello@toume.org</a></div><nav class="footer-nav" aria-label="${pl?'Usługi':'Services'}"><p>${pl?'Usługi':'Services'}</p>${services.map(service=>`<a href="/${lang}/${service.slug}/">${escape(service[lang].name)}</a>`).join('')}</nav><nav class="footer-nav" aria-label="toumé"><p>toumé</p><a href="/${lang}/">${pl?'Strona główna':'Home'}</a><a href="/${lang}/about/">${pl?'O mnie':'About'}</a><a href="/${lang}/contact/">${pl?'Kontakt':'Contact'}</a></nav><p class="footer-copy">© <span id="year">${year}</span> toumé · Krzysztof Dębski</p></footer>`;
+ }
+ function relatedServices(lang,slug){
+  const relationships={
+   'technology-consulting':['technology-audit','implementation-support'],
+   'technology-audit':['technology-consulting','systems-process-mapping'],
+   'systems-process-mapping':['technology-audit','workflows-pipelines'],
+   'workflows-pipelines':['systems-process-mapping','automation-ai'],
+   'automation-ai':['workflows-pipelines','implementation-support'],
+   'implementation-support':['automation-ai','technology-consulting']
+  };
+  return `<p class="service-section related-services">${lang==='pl'?'Powiązane usługi':'Related services'}: ${relationships[slug.replace(/\/$/,'')].map(key=>{const target=services.find(s=>s.slug===key);return `<a href="/${lang}/${key}/">${escape(target[lang].name)}</a>`;}).join(' · ')}</p>`;
+ }
+ function page(lang,slug,data,body,service=false){return `<!doctype html><html lang="${lang}"><head>${favicon}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#201e1b"><title>${escape(data.title)}</title><meta name="description" content="${escape(data.intro)}">${links(lang,slug)}<meta property="og:title" content="${escape(data.title)}"><meta property="og:description" content="${escape(data.intro)}"><meta property="og:url" content="${origin}/${lang}/${slug}"><meta property="og:type" content="website"><link rel="stylesheet" href="/alternative.css"><link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/seo.css">${service?'<link rel="stylesheet" href="/viewers.css"><script type="module" src="/viewers.js"></script>':''}<script src="/brand.js" defer></script><script src="/seo.js" defer></script><script src="/navigation.js" defer></script><script type="application/ld+json">${schema(lang,data.name||data.h1,origin+'/'+lang+'/'+slug,service,data.intro)}</script></head><body class="seo-page"><a class="skip" href="#content">${lang==='pl'?'Przejdź do treści':'Skip to content'}</a>${header(lang,slug)}<main id="content" class="service-page${service?' has-service-content':''}${slug==='technology-consulting/'?' consulting-page':slug==='technology-audit/'?' audit-page':slug==='systems-process-mapping/'?' systems-page':''}"><p class="scene-kicker">${escape(data.name||(lang==='pl'?'O mnie':'About me'))}</p><h1>${data.h1}</h1><p class="service-lead">${data.intro}</p>${service?renderViewer(slug.replace(/\/$/,''),lang):''}${body}${service?relatedServices(lang,slug):''}<section class="service-section service-cta"><h2>${lang==='pl'?'Zacznijmy od rozmowy':'Start with a conversation'}</h2><p>${lang==='pl'?'Opowiedz o celu, obecnym sposobie pracy i decyzji, przed którą stoisz. Zakres i rezultat ustalimy przed rozpoczęciem pracy.':'Tell me about your goal, current way of working and the decision you are facing. We agree on scope and deliverables before work begins.'}</p><a class="scene-link" href="/${lang}/contact/">${lang==='pl'?'Porozmawiajmy':'Let’s talk'} ↗</a></section></main>${siteFooter(lang)}</body></html>`;}
  for(const lang of ['en','pl']){
   const elements=new Map();const el=key=>{if(!elements.has(key))elements.set(key,{style:{},setAttribute(){},getAttribute(){},addEventListener(){},querySelector:selector=>el(key+selector),classList:{toggle(){}}});return elements.get(key);};
   const context={document:{documentElement:{},querySelector:el,querySelectorAll:()=>[]},localStorage:{getItem:()=>lang},location:{pathname:`/${lang}/`,hash:''},window:{addEventListener(){}},IntersectionObserver:class{observe(){}disconnect(){}},matchMedia:()=>({matches:false})};
@@ -151,18 +171,24 @@ export async function buildSeo(output){
   home=languageLinks(home,lang);
   await save(lang,'',home);
   for(const service of services){const t=service[lang];await save(lang,service.slug+'/',page(lang,service.slug+'/',t,serviceContent(service,lang),true));}
-  const t=story[lang];await save(lang,'about/',page(lang,'about/',{title:lang==='pl'?'Krzysztof Dębski: doradca technologiczny | toumé':'Krzysztof Dębski: Technology Consultant | toumé',h1:'Krzysztof Dębski',intro:t.person.description},`<img class="about-photo" src="/ja.png" width="1254" height="1254" alt="Krzysztof Dębski"><section class="service-section"><h2>${t.personLabel}</h2><p>${t.person.supporting}</p><p>${t.person.aside}</p></section>${t.experience.map(e=>`<section class="service-section"><h2>${e.title}</h2><p>${e.description}</p></section>`).join('')}`));
+  const t=story[lang];await save(lang,'about/',page(lang,'about/',{title:lang==='pl'?'Krzysztof Dębski: doradca technologiczny | toumé':'Krzysztof Dębski: Technology Consultant | toumé',h1:'Krzysztof Dębski',intro:t.person.description},`<img class="about-photo" src="/ja.webp" width="800" height="800" alt="Krzysztof Dębski" fetchpriority="high"><section class="service-section"><h2>${t.personLabel}</h2><p>${t.person.supporting}</p><p>${t.person.aside}</p></section>${t.experience.map(e=>`<section class="service-section"><h2>${e.title}</h2><p>${e.description}</p></section>`).join('')}`));
   const contactFunction=app.slice(app.indexOf('function contact(t)'),app.indexOf('\nfunction render',app.indexOf('function contact(t)')));
   const form=vm.runInNewContext(`const sentReference=null;const language=${JSON.stringify(lang)};${contactFunction}\ncontact(${JSON.stringify(formCopy[lang])})`,{}, {timeout:2000});
   let contact=await readFile(new URL('./contact.html',import.meta.url),'utf8');contact=contact.replace('<html lang="en">',`<html lang="${lang}">`).replace('<main id="main"></main>',`<main id="main">${form}</main>`).replace('<head>','<head>'+links(lang,'contact/')).replaceAll('href="alternative.html#services',`href="/${lang}/#services`).replaceAll('href="alternative.html',`href="/${lang}/`).replace(/(src|href)="(app\.js|alternative\.css|brand\.(?:css|js)|logo\/[^" ]+)"/g,'$1="/$2"').replaceAll('srcset="logo/','srcset="/logo/').replaceAll(', logo/',', /logo/');
   contact=contact.replace(/<title>.*?<\/title>/,`<title>${formCopy[lang].navContact} | toumé</title>`).replace(/(<meta name="description" content=")[^"]*/,`$1${escape(formCopy[lang].contactIntro)}`);
   contact=languageLinks(contact,lang,'contact/');
   contact=contact.replace('<a class="contact-link"',servicesMenu(lang)+'<a aria-label="'+formCopy[lang].backStory+'" class="contact-link"').replace('</head>','<link rel="stylesheet" href="/seo.css"><script src="/navigation.js" defer></script></head>');
-  for(const key of ['skip','backStory','footerLine'])contact=contact.replace(new RegExp(`(data-i18n="${key}"[^>]*>)[^<]*`),`$1${formCopy[lang][key]}`);
+  for(const key of ['skip','backStory'])contact=contact.replace(new RegExp(`(data-i18n="${key}"[^>]*>)[^<]*`),`$1${formCopy[lang][key]}`);
+  contact=contact.replace(/<footer class="contact-footer">[\s\S]*?<\/footer>/,siteFooter(lang));
   await save(lang,'contact/',contact);
  }
  let root=await readFile(new URL('en/index.html',output),'utf8');await writeFile(new URL('index.html',output),root);
  await writeFile(new URL('sitemap.xml',output),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>`<url><loc>${url}</loc></url>`).join('')+'</urlset>');
- await writeFile(new URL('robots.txt',output),'User-agent: *\nAllow: /\nSitemap: https://toume.org/sitemap.xml\n');
+ await writeFile(new URL('robots.txt',output),await readFile(new URL('./robots.txt',import.meta.url),'utf8'));
+ // Legacy URL: send visitors to the localized contact page instead of serving duplicate content.
+ await writeFile(new URL('contact.html',output),`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="${origin}/en/contact/"><meta http-equiv="refresh" content="0;url=/en/contact/"><title>toumé</title><script>var l='en';try{if(localStorage.getItem('toume-language')==='pl')l='pl'}catch(e){}location.replace('/'+l+'/contact/')</script></head><body><a href="/en/contact/">toumé: contact</a></body></html>`);
+ // GitHub Pages serves this for every unknown URL.
+ const notFound=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#201e1b"><title>404 · toumé</title>${favicon}<link rel="stylesheet" href="/alternative.css"><link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/seo.css"><script src="/brand.js" defer></script><script src="/seo.js" defer></script></head><body class="seo-page"><header class="story-header"><a class="logo" href="/"><img src="/logo/logo_transp_small.png" width="512" height="121" alt="toumé"></a></header><main id="content" class="service-page not-found"><p class="scene-kicker">404</p><h1>This page doesn’t exist.<br><span lang="pl">Ta strona nie istnieje.</span></h1><p class="service-lead">The address may have changed. Start from the homepage or pick a service.<br><span lang="pl">Adres mógł się zmienić. Zacznij od strony głównej lub wybierz usługę.</span></p><div class="not-found-links"><a class="scene-link" href="/en/">English ↗</a><a class="scene-link" href="/pl/" lang="pl">Polski ↗</a><a class="scene-link" href="/en/contact/">Contact / Kontakt ↗</a></div></main></body></html>`;
+ await writeFile(new URL('404.html',output),notFound);
  return urls;
 }

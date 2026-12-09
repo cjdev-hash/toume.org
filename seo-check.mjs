@@ -44,12 +44,17 @@ assert(Math.abs(Math.hypot(corner.x-80,corner.y-80)-20)<1e-6,'Diagonal connectio
 const root=new URL('./dist/',import.meta.url);
 const homepageFavicon=(await readFile(new URL('index.html',root),'utf8')).match(/<link\b[^>]*rel="icon"[^>]*>/)[0];
 const sitemap=await readFile(new URL('sitemap.xml',root),'utf8');
+assert((await readFile(new URL('404.html',root),'utf8')).includes('noindex'),'A noindex 404 page is required.');
+for(const asset of ['favicon.ico','favicon.svg','apple-touch-icon.png','og-image.png','ja.webp','fonts/manrope-latin.woff2','fonts/manrope-latin-ext.woff2'])await readFile(new URL(asset,root));
 const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 assert.equal(urls.length,2*(services.length+3));
 for(const url of urls){
  const path=new URL(url).pathname;const lang=path.split('/')[1];const html=await readFile(new URL(path.slice(1)+'index.html',root),'utf8');
  assert(html.includes(`<html lang="${lang}">`),url);
- assert.equal((html.match(/<link\b[^>]*rel="icon"[^>]*>/g)||[]).length,1,url+' needs exactly one favicon');
+ assert.equal((html.match(/<link\b[^>]*rel="icon"[^>]*>/g)||[]).length,2,url+' needs the ICO and SVG favicons');
+ assert(html.includes('rel="apple-touch-icon"'),url+' needs an apple-touch-icon');
+ assert(html.includes('content="https://toume.org/og-image.png"'),url+' needs the social preview image');
+ assert(html.includes('/fonts/manrope-latin.woff2')&&!html.includes('fonts.googleapis.com'),url+' must preload self-hosted fonts');
  assert(html.includes(homepageFavicon),url+' must use the homepage favicon');
  assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1,url+' needs one H1');
  assert(html.includes(`<link rel="canonical" href="${url}">`),url);

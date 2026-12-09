@@ -1,1 +1,2 @@
-.original-viewer{margin:48px 0;width:100%;min-width:0}.original-viewer-frame{display:block;width:100%;height:1px;border:0;background:rgb(32,30,27)}
+.original-viewer{margin:48px 0;width:100%;min-width:0}.original-viewer-frame{display:block;width:100%;height:var(--viewer-height,740px);border:0;background:rgb(32,30,27)}
+@media(max-width:640px){.original-viewer-frame{height:var(--viewer-mobile-height,740px)}}

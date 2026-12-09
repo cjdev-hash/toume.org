@@ -1,4 +1,8 @@
 document.querySelectorAll('.original-viewer-frame').forEach(frame=>{
+ const sendVisibility=visible=>frame.contentWindow?.postMessage({type:'toume-viewer-visibility',visible},'*');
+ let inView=false;
+ new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;sendVisibility(inView&&!document.hidden);}).observe(frame);
+ document.addEventListener('visibilitychange',()=>sendVisibility(inView&&!document.hidden));
  let observer=null,previousWidth=0;
  function resize(){
   const doc=frame.contentDocument;if(!doc?.body)return;
@@ -7,7 +11,8 @@ document.querySelectorAll('.original-viewer-frame').forEach(frame=>{
  }
  function connect(){
   observer?.disconnect();const doc=frame.contentDocument;if(!doc?.body)return;
-  frame.style.height='1px';resize();
+  resize();
+  sendVisibility(inView&&!document.hidden);
   observer=new ResizeObserver(resize);observer.observe(doc.body);
  }
  frame.addEventListener('load',connect);
@@ -15,6 +20,6 @@ document.querySelectorAll('.original-viewer-frame').forEach(frame=>{
  new ResizeObserver(entries=>{
   const width=entries[0].contentRect.width;
   if(Math.abs(width-previousWidth)<1)return;previousWidth=width;
-  frame.style.height='1px';requestAnimationFrame(resize);
+  requestAnimationFrame(resize);
  }).observe(frame);
 });
