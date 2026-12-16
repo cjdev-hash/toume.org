@@ -193,6 +193,12 @@ const storyCopy = {
       "caption": "Doradztwo i projektowanie technologii",
       "detail": "Nie potrzebujesz briefu technicznego. Powiedz, co rozważasz."
     },
+    "project": {
+      "label": "Obecny projekt",
+      "name": "DataCrowdPool",
+      "description": "Marketplace danych treningowych dla dedykowanych modeli AI. Klient zamawia dataset, którego potrzebuje jego model, ludzie z całego świata dostarczają dane, a recenzenci sprawdzają każdą paczkę z referencją.",
+      "link": "Zobacz datacrowdpool.com"
+    },
     "personLabel": "Człowiek za rekomendacjami"
   },
   "en": {
@@ -389,6 +395,12 @@ const storyCopy = {
       "caption": "Technology consulting & design",
       "detail": "No technical brief required. Tell me what you’re considering."
     },
+    "project": {
+      "label": "Current project",
+      "name": "DataCrowdPool",
+      "description": "A marketplace for custom AI training data. Clients order the dataset their model needs, people around the world provide it, and reviewers check every package against a reference.",
+      "link": "Visit datacrowdpool.com"
+    },
     "personLabel": "The person behind"
   }
 };
@@ -451,6 +463,7 @@ function personDisclosure(t){return `<div class="experience-content profile-cont
         <p class="experience-context">${t.person.description}</p><p class="experience-context">${t.person.supporting}</p><p class="experience-context">${t.person.aside}</p>
         <h3>${t.experienceLabel}</h3><p class="experience-context">${t.experienceIntro}</p><p class="experience-context">${t.experienceMethod}</p>
         <ul>${t.experience.map(item=>`<li><h3>${item.title}</h3><p>${item.description}</p></li>`).join('')}</ul>
+        <section class="experience-bridge experience-project" aria-labelledby="project-title"><h3 id="project-title">${t.project.label}: ${t.project.name}</h3><p>${t.project.description}</p><a class="scene-link" href="https://datacrowdpool.com/" target="_blank" rel="noopener"><span>${t.project.link}</span><span aria-hidden="true">↗</span></a></section>
         <section class="experience-bridge" aria-labelledby="bridge-title"><h3 id="bridge-title">${t.bridgeTitle}</h3><p>${t.bridgeIntro}</p><ul class="bridge-questions">${t.bridgeQuestions.map(question=>`<li>${question}</li>`).join('')}</ul><p>${t.bridgeConclusion}</p></section>
         <p class="profile-more"><a class="scene-link" href="/${language}/about/"><span>${language==='pl'?'Pełny profil':'Full profile'}</span><span aria-hidden="true">→</span></a></p>
       </div>`;}
