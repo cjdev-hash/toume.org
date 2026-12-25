@@ -6,7 +6,7 @@ import { buildSeo } from './seo-build.mjs';
 const assets = ['alternative.css', 'alternative.js', 'app.js', 'brand.css', 'brand.js', 'seo.css', 'seo.js', 'navigation.js', 'viewers.css', 'viewers.js', 'viewer-core.js', 'ja.webp', 'og-image.png', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'CNAME', 'thanks.html', 'thanks.js', 'google4ac4dc9bc8f1ae26.html'];
 const output = new URL('./dist/', import.meta.url);
 await mkdir(output, { recursive: true });
-const expected = new Set([...assets, 'logo', 'fonts', 'en', 'pl', '404.html', 'robots.txt', 'sitemap.xml', 'index.html', 'contact.html', 'alternative.html', '.nojekyll']);
+const expected = new Set([...assets, 'logo', 'fonts', 'video', 'en', 'pl', '404.html', 'robots.txt', 'sitemap.xml', 'index.html', 'contact.html', 'alternative.html', '.nojekyll']);
 for (const file of await readdir(output)) {
   assert.ok(expected.has(file), `Unexpected file in dist: ${file}. Review it before deploying.`);
 }
@@ -17,6 +17,9 @@ for (const file of ['logo_transp_small.png', 'logo_transp_big.png']) {
 }
 await mkdir(new URL('fonts/', output), { recursive: true });
 for (const file of ['manrope-latin.woff2', 'manrope-latin-ext.woff2']) await copyFile(new URL(`fonts/${file}`, import.meta.url), new URL(`fonts/${file}`, output));
+const film = ['toume-film.mp4', 'toume-film.webp', 'captions-en.vtt', 'captions-pl.vtt'];
+await mkdir(new URL('video/', output), { recursive: true });
+for (const file of film) await copyFile(new URL(`video/${file}`, import.meta.url), new URL(`video/${file}`, output));
 for (const [source, target] of [['alternative.html', 'index.html'], ['contact.html', 'contact.html']]) {
   let html = await readFile(new URL(source, import.meta.url), 'utf8');
   html = html.replaceAll('href="alternative.html', 'href="index.html');
@@ -35,11 +38,12 @@ async function verifyPublicTree(directory,relative=''){
  for(const entry of await readdir(directory,{withFileTypes:true})){
   const path=relative+entry.name;
   if(entry.isDirectory()){
-   assert.ok(['logo','fonts','en','pl'].includes(path)||/^(en|pl)\/[^/]+$/.test(path),`Unexpected deployment directory: ${path}`);
+   assert.ok(['logo','fonts','video','en','pl'].includes(path)||/^(en|pl)\/[^/]+$/.test(path),`Unexpected deployment directory: ${path}`);
    await verifyPublicTree(new URL(entry.name+'/',directory),path+'/');
   }else if(relative==='')assert.ok(expected.has(entry.name),`Unexpected deployment file: ${path}`);
   else if(relative==='fonts/')assert.ok(/^manrope-latin(-ext)?\.woff2$/.test(entry.name),`Unexpected font asset: ${path}`);
   else if(relative==='logo/')assert.ok(['logo_transp_small.png','logo_transp_big.png'].includes(entry.name),`Unexpected logo asset: ${path}`);
+  else if(relative==='video/')assert.ok(film.includes(entry.name),`Unexpected film asset: ${path}`);
   else assert.equal(entry.name,'index.html',`Unexpected nested deployment file: ${path}`);
  }
 }
