@@ -427,6 +427,18 @@ const main=document.querySelector('#story');
 let active=0;
 let observer;
 const hashes=['welcome','conversation','understand','design','method','implement','services'];
+const film={
+  pl:{play:'Obejrzyj film',caption:'Agenci AI do rutynowej pracy. Film po angielsku z polskimi napisami.',label:'Film: agenci AI do rutynowej pracy'},
+  en:{play:'Watch the film',caption:'AI agents for routine work, in 85 seconds.',label:'Film: AI agents for routine work'}
+};
+function filmPlayer(){const f=film[language];return `<figure class="film"><div class="film-frame"><video id="film" controls playsinline preload="none" width="1920" height="1080" poster="/video/toume-film.webp" aria-label="${f.label}"><source src="/video/toume-film.mp4" type="video/mp4">${['en','pl'].map(code=>`<track kind="subtitles" src="/video/captions-${code}.vtt" srclang="${code}" label="${code==='pl'?'Polski':'English'}"${code==='pl'&&language==='pl'?' default':''}>`).join('')}</video><button type="button" class="film-play" id="film-play" hidden><span class="film-icon" aria-hidden="true"></span><span>${f.play}</span><span class="film-time">1:25</span></button></div><p class="film-caption">${f.caption}</p></figure>`;}
+function setupFilm(){
+  const video=document.querySelector('#film'),button=document.querySelector('#film-play');
+  video.controls=false;button.hidden=false;
+  const started=()=>{video.controls=true;button.hidden=true;};
+  video.addEventListener('play',started);
+  button.addEventListener('click',()=>{started();video.focus({preventScroll:true});video.play().catch(()=>{});});
+}
 function updateControls(index){
   active=index;
   document.querySelector('#current').textContent=String(index+1).padStart(2,'0');
@@ -439,7 +451,8 @@ function frameScene(section, behavior='instant'){
   if(matchMedia('(max-width: 700px)').matches){
     const heading=section.querySelector('h1,h2');
     const headerBottom=document.querySelector('.story-header').getBoundingClientRect().bottom;
-    const top=Math.max(0,window.scrollY+heading.getBoundingClientRect().top-headerBottom-16);
+    // The film sits above the first heading on small screens, so start at the very top.
+    const top=section.dataset.scene==='0'?0:Math.max(0,window.scrollY+heading.getBoundingClientRect().top-headerBottom-16);
     // Add only the space needed when the final title would exceed the scroll limit.
     const padding=parseFloat(main.style.paddingBottom)||0;
     const missing=top-(document.documentElement.scrollHeight-window.innerHeight);
@@ -490,14 +503,14 @@ function render(preserve=false){
       <p class="scene-aside">${scene.aside}</p>
       <div class="slide-actions">
         ${i<6?`<a class="scene-link" href="#${hashes[i+1]}" data-next-scene="${i+1}"><span>${i===0?t.start:t.next}</span><span aria-hidden="true">→</span></a>`:`<button type="button" class="scene-link person-toggle" id="person-toggle" aria-expanded="false" aria-controls="krzysztof"><span>${t.personLabel}</span><span class="toggle-symbol" aria-hidden="true">+</span></button><a class="scene-link" href="/${language}/contact/"><span>${t.talk}</span><span aria-hidden="true">↗</span></a>`}
-        <button type="button" class="scene-link info-toggle" data-info="${i}" aria-expanded="false" aria-controls="info-${i}"><span>${language==='pl'?'Rozwiń':'Expand'}</span><span class="toggle-symbol" aria-hidden="true">+</span></button>
+        ${i===0?'':`<button type="button" class="scene-link info-toggle" data-info="${i}" aria-expanded="false" aria-controls="info-${i}"><span>${language==='pl'?'Rozwiń':'Expand'}</span><span class="toggle-symbol" aria-hidden="true">+</span></button>`}
       </div>
       ${i===6?personDisclosure(t):''}
     </div>
     <div class="scene-info" id="info-${i}">${i===4?`<div class="method-panel"><ol class="method-steps">${t.methodSteps.map((step,index)=>`<li><span class="method-number">0${index+1} /</span><div><h3>${step.title}</h3><p>${step.description}</p></div></li>`).join('')}</ol><p class="method-framework"><strong>UADIR</strong>: ${scene.detail}</p></div>`:i===6?`<div class="engagement-panel">
       <dl class="consulting-services" aria-label="${scene.kicker}">${t.services.map((service,index)=>`<div><dt><a href="/${language}/${['technology-consulting','technology-audit','systems-process-mapping','workflows-pipelines','automation-ai','implementation-support'][index]}/">${service.title}</a></dt><dd>${service.description}</dd></div>`).join('')}</dl>
 
-    </div>`:`<figure class="diagram">${diagram(i,t.labels)}</figure>`}</div>
+    </div>`:i===0?filmPlayer():`<figure class="diagram">${diagram(i,t.labels)}</figure>`}</div>
   </section>`).join('');
 
   const profile=document.querySelector('#krzysztof');
@@ -524,6 +537,7 @@ function render(preserve=false){
       }
     });
   });
+  setupFilm();
   window.toumeBrand?.();
   document.querySelectorAll('[data-next-scene]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();goTo(Number(link.dataset.nextScene),true);}));
   observer=new IntersectionObserver(entries=>{
