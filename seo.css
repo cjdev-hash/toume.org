@@ -48,3 +48,6 @@ html:has(.seo-page){scroll-snap-type:none}.languages a{font-size:12px;padding:7p
 .profile-more{margin:28px 0 0}
 .not-found{min-height:60vh}.not-found-links{display:flex;flex-wrap:wrap;gap:24px;margin-top:32px}
 @media(max-width:520px){.contact-page .contact-link>[data-i18n]{display:none}}
+
+.about-results .results{margin-bottom:24px;display:grid;grid-template-columns:1fr 1fr;column-gap:40px}.about-results .result-label{font-size:14px}.about-results .result-values strong{font-size:36px}.about-results .results li{padding-bottom:10px}
+@media(max-width:600px){.about-results .results{grid-template-columns:1fr}}
