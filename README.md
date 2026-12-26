@@ -1,6 +1,6 @@
 # toumé · toume.org
 
-A bilingual technology consulting website with a guided, eight-screen introduction, a warm charcoal/terracotta palette, and a separate contact page. Polish introduces Krzysztof; English introduces Chris.
+A bilingual technology consulting website with a film that stays in place above nine short steps, a warm charcoal/terracotta palette, and a separate contact page. Polish introduces Krzysztof; English introduces Chris.
 
 ## Local development
 
@@ -14,7 +14,7 @@ npm run build
 
 Open http://localhost:3000/en/ or http://localhost:3000/pl/ for the localized guided site. Development now builds and serves `dist/`, matching deployment. `/` serves the English homepage with canonical `/en/`.
 
-The build generates 18 localized pages: home, six service pages, about and contact in each language. Their HTML includes the page content before JavaScript runs. Service content is maintained in `seo-content.mjs`; `seo-build.mjs` generates the localized pages, canonical and hreflang links, JSON-LD, sitemap.xml and robots.txt. Browser enhancement retains the eight-slide navigation and mobile expand controls. Language links lead to separate URLs.
+The build generates 18 localized pages: home, six service pages, about and contact in each language. Their HTML includes the page content before JavaScript runs. Service content is maintained in `seo-content.mjs`; `seo-build.mjs` generates the localized pages, canonical and hreflang links, JSON-LD, sitemap.xml and robots.txt. Next, Back, arrow keys, swipes and the UADIR letters change only the short text below the film, so playback continues. Language links lead to separate URLs.
 
 Run `npm run test:seo` to build and validate H1 counts, canonical and alternate language links, internal links, JSON-LD syntax and preservation of Google's verification file. CI runs this validation after building. `SEO-90-DAYS.md` records the editorial and measurement plan; unpublished Insights articles are not included in the sitemap.
 
@@ -42,7 +42,7 @@ References: [custom domain configuration](https://docs.github.com/en/pages/confi
 
 ## Files
 
-- `alternative.html`, `alternative.css`, `alternative.js`: guided site, translations, diagrams, and expandable experience list.
+- `alternative.html`, `alternative.css`, `alternative.js`: homepage film, nine short steps and their translations. Keep each step to one heading, two sentences and one scope line.
 - `contact.html`, `app.js`: bilingual enquiry form. The contact page shares the guided site's stylesheet.
 - `ja.png`: supplied portrait.
 - `video/`: homepage films in English and Polish (`-pl`), with posters and subtitles. Self-hosted, so no third-party player loads.
@@ -63,6 +63,6 @@ The bilingual form disclosure identifies Krzysztof Dębski as controller, `hello
 
 Before treating the contact flow as fully verified for GDPR, confirm the data-processing arrangements with SEOHOST and FormSubmit (`formsubmit.co`, not a similarly named service), including any transfers outside the EEA and their safeguards. FormSubmit's published privacy PDF alone does not establish these arrangements. Do not claim verified EU-only processing. Direct email bypasses FormSubmit.
 
-Language defaults to English unless the visitor has explicitly selected and saved Polish. No device location or IP-country service is used. Mobile story navigation measures the target heading and fixed header, placing the heading 16px below it; desktop navigation continues to align the scene.
+Language defaults to English unless the visitor has explicitly selected and saved Polish. No device location or IP-country service is used.
 
 Changing the recipient to an address such as `hello@toume.org` requires an existing mailbox/forwarder and reactivation with FormSubmit. A custom domain on GitHub Pages does not create an email mailbox. Manrope is loaded from Google Fonts; no analytics are installed.
