@@ -14,7 +14,7 @@ npm run build
 
 Open http://localhost:3000/en/ or http://localhost:3000/pl/ for the localized guided site. Development now builds and serves `dist/`, matching deployment. `/` serves the English homepage with canonical `/en/`.
 
-The build generates 18 localized pages: home, six service pages, about and contact in each language. Their HTML includes the page content before JavaScript runs. Service content is maintained in `seo-content.mjs`; `seo-build.mjs` generates the localized pages, canonical and hreflang links, JSON-LD, sitemap.xml and robots.txt. Next, Back, arrow keys, swipes and the UADIR letters change only the short text below the film, so playback continues. Language links lead to separate URLs.
+The build generates 18 localized pages: home, six service pages, about and contact in each language. Their HTML includes the page content before JavaScript runs. Service content is maintained in `seo-content.mjs`, and the offer summary, diagram hints and phone versions of the diagrams in `service-extras.mjs`; `seo-build.mjs` generates the localized pages, canonical and hreflang links, JSON-LD, sitemap.xml and robots.txt. Next, Back, arrow keys, swipes and the UADIR letters change only the short text below the film, so playback continues. Language links lead to separate URLs.
 
 Run `npm run test:seo` to build and validate H1 counts, canonical and alternate language links, internal links, JSON-LD syntax and preservation of Google's verification file. CI runs this validation after building. `SEO-90-DAYS.md` records the editorial and measurement plan; unpublished Insights articles are not included in the sitemap.
 
