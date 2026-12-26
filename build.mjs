@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile, copyFile, readdir } from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { buildSeo } from './seo-build.mjs';
 
 // Only these files are published. Briefs, tooling, and the classic design stay out.
@@ -31,6 +32,19 @@ for (const [source, target] of [['alternative.html', 'index.html'], ['contact.ht
 await writeFile(new URL('alternative.html', output), '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>toumé</title><script>location.replace("./"+location.search+location.hash)</script><a href="./">toumé</a></html>');
 await writeFile(new URL('.nojekyll', output), '');
 await buildSeo(output);
+// Tag scripts and styles with a content hash, so browsers never pair a new page with an old cached file.
+const versions = {};
+for (const file of assets.filter(name => /\.(css|js)$/.test(name))) versions[file] = createHash('sha256').update(await readFile(new URL(file, output))).digest('hex').slice(0, 10);
+async function versionAssets(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if (entry.isDirectory()) await versionAssets(new URL(entry.name + '/', directory));
+    else if (entry.name.endsWith('.html')) {
+      const file = new URL(entry.name, directory), html = await readFile(file, 'utf8');
+      await writeFile(file, html.replace(/((?:src|href)="\/?)([\w-]+\.(?:css|js))"/g, (match, start, name) => versions[name] ? `${start}${name}?v=${versions[name]}"` : match));
+    }
+  }
+}
+await versionAssets(output);
 const homepage = await readFile(new URL('index.html', output), 'utf8');
 assert.ok(homepage.includes('id="story"'), 'The guided design must be the homepage.');
 assert.equal((await readFile(new URL('CNAME', output), 'utf8')).trim(), 'toume.org');
