@@ -62,7 +62,7 @@ for(const url of urls){
  assert(!html.includes('undefined'),url);
  assert.equal((html.match(/class="services-menu"/g)||[]).length,1,url+' needs one header services menu');
  assert(!html.includes('class="service-navigation"'),url+' should not repeat services at the bottom');
- if(path===`/${lang}/`){assert(!html.includes('<figcaption>'),url+' should not show diagram captions');assert(html.includes('<strong>UADIR</strong>:'),url+' keeps the UADIR caption');}
+ if(path===`/${lang}/`){assert(!html.includes('<figcaption>'),url+' should not show diagram captions');assert(html.includes('method-rail'),url+' keeps the UADIR method');}
  for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))JSON.parse(match[1]);
  for(const match of html.matchAll(/(?:href|src)="([^"<>]+)"/g)){
   const ref=match[1];if(!ref.startsWith('/'))continue;
