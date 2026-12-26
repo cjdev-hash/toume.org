@@ -6,7 +6,7 @@ const files = new Map([['/', 'index.html'], ['/index.html', 'index.html'], ['/co
 const types = {html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',png:'image/png'};
 types.webp='image/webp';types.ico='image/x-icon';types.svg='image/svg+xml';types.woff2='font/woff2';types.xml='application/xml; charset=utf-8';types.txt='text/plain; charset=utf-8';
 types.mp4='video/mp4';types.vtt='text/vtt; charset=utf-8';
-for(const file of ['toume-film.mp4','toume-film.webp','captions-en.vtt','captions-pl.vtt'])files.set('/video/'+file,'video/'+file);
+for(const file of ['toume-film.mp4','toume-film.webp','captions-en.vtt','captions-pl.vtt', 'toume-film-pl.mp4', 'toume-film-pl.webp', 'captions-pl-film.vtt'])files.set('/video/'+file,'video/'+file);
 for(const file of ['brand.css','brand.js','seo.css','seo.js','navigation.js','viewers.css','viewers.js','viewer-core.js','robots.txt','sitemap.xml','google4ac4dc9bc8f1ae26.html','logo/logo_transp_small.png','logo/logo_transp_big.png','ja.webp','og-image.png','favicon.ico','favicon.svg','apple-touch-icon.png','fonts/manrope-latin.woff2','fonts/manrope-latin-ext.woff2','404.html'])files.set('/'+file,file);
 for(const lang of ['en','pl'])for(const slug of ['',...services.map(s=>s.slug+'/'),'about/','contact/'])files.set(`/${lang}/${slug}`,`${lang}/${slug}index.html`);
 files.set('/thanks.html','thanks.html');
