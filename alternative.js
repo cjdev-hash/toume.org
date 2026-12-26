@@ -3,23 +3,23 @@ const storyCopy = {
     "experience": [
       {
         "title": "Budowanie procesów od podstaw.",
-        "description": "Projektuję kompletne systemy produkcyjne i operacyjne, łączę narzędzia, ludzi, dane i infrastrukturę w sprawnie działającą całość."
+        "description": "Łączę ludzi, narzędzia i dane w sprawnie działającą całość."
       },
       {
         "title": "Mniej rutyny. Inteligentniejsze procesy.",
-        "description": "Buduję automatyzacje i procesy wspierane przez AI, które ograniczają powtarzalną pracę i pozostawiają kontrolę człowiekowi."
+        "description": "Automatyzuję powtarzalną pracę, a kontrola zostaje u ludzi."
       },
       {
         "title": "Znajduję to, co hamuje działanie.",
-        "description": "Diagnozuję błędy w złożonych systemach, identyfikuję wąskie gardła i sprawdzam, gdzie tracimy czas, pieniądze lub energię."
+        "description": "Szukam miejsc, w których uciekają czas i pieniądze."
       },
       {
         "title": "Łączę kropki. Znajduję prostszą drogę.",
-        "description": "Odkrywam przydatne połączenia między narzędziami, zespołami i procesami, i usuwam zbędne kroki."
+        "description": "Usuwam zbędne kroki między zespołami i narzędziami."
       },
       {
         "title": "Od złożonego problemu do jasnego planu.",
-        "description": "Przekładam wyzwania techniczne i operacyjne na czytelne diagramy, decyzje i konkretne kolejne kroki."
+        "description": "Zamieniam trudny temat na decyzje i konkretne kroki."
       }
     ],
     "title": "Doradca technologiczny: systemy, automatyzacja i AI | toumé",
@@ -163,23 +163,23 @@ const storyCopy = {
     "experience": [
       {
         "title": "Building workflows from the ground up.",
-        "description": "Designing complete production and operational systems, connecting tools, people, data, and infrastructure into a workflow that works."
+        "description": "I connect people, tools and data into a workflow that works."
       },
       {
         "title": "Less busywork. Smarter workflows.",
-        "description": "Building automations and AI-assisted processes that reduce repetitive work while keeping people in control."
+        "description": "I automate repetitive work and keep people in control."
       },
       {
         "title": "Finding what holds things back.",
-        "description": "Debugging complex systems, identifying bottlenecks, and finding where time, money, or effort is being lost."
+        "description": "I look for the places where time and money are lost."
       },
       {
         "title": "Connecting the dots. Finding the simpler route.",
-        "description": "Spotting useful connections between tools, teams, and processes and removing unnecessary steps."
+        "description": "I remove unnecessary steps between teams and tools."
       },
       {
         "title": "Turning complexity into a clear plan.",
-        "description": "Translating technical or operational problems into diagrams, decisions, and practical next steps that are easy to understand."
+        "description": "I turn a difficult subject into decisions and practical steps."
       }
     ],
     "title": "Technology Consultant for Business Systems, Automation & AI | toumé",

@@ -51,3 +51,23 @@ html:has(.seo-page){scroll-snap-type:none}.languages a{font-size:12px;padding:7p
 
 .about-results .results{margin-bottom:24px;display:grid;grid-template-columns:1fr 1fr;column-gap:40px}.about-results .result-label{font-size:14px}.about-results .result-values strong{font-size:36px}.about-results .results li{padding-bottom:10px}
 @media(max-width:600px){.about-results .results{grid-template-columns:1fr}}
+
+/* What is free, what is paid and what the client receives. */
+.service-offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin:36px 0 0;border-top:1px solid var(--accent)}
+.service-offer>div{padding:16px 0 0}.service-offer dt{font-size:14px;font-weight:650;color:var(--accent);margin-bottom:4px}.service-offer dd{margin:0;font-size:15px;line-height:1.6}
+.viewer-hint{margin:48px 0 0;font-size:14px;color:var(--muted)}.viewer-hint+.original-viewer{margin-top:14px}
+/* Numbered steps: replace the diagrams on phones, and always describe implementation. */
+.flow-steps{display:none;margin:40px 0 0}.flow-steps.flow-always{display:block;margin-top:52px}
+.flow-title{font-size:18px;font-weight:600;margin:0 0 18px}
+.flow-steps ol{list-style:none;counter-reset:step;margin:0;padding:0}
+.flow-steps li{counter-increment:step;position:relative;padding:0 0 22px 48px;min-height:54px}
+.flow-steps li:before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:13px;font-weight:650;background:var(--bg);z-index:1}
+.flow-steps li:not(:last-child):after{content:'';position:absolute;left:15px;top:30px;bottom:0;width:1px;background:var(--line)}
+.flow-steps strong,.flow-steps span{display:block}.flow-steps strong{font-size:16px;font-weight:600;line-height:1.4;padding-top:3px}.flow-steps li>span{font-size:15px;line-height:1.55;color:var(--muted);margin-top:3px}
+.flow-steps .is-marked:before{background:var(--accent);border-color:var(--accent);color:#201e1b}.flow-steps .is-marked strong{color:var(--accent)}
+@media(min-width:901px){.flow-always ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}.flow-always li{padding:46px 0 0}.flow-always li:not(:last-child):after{left:30px;right:-24px;top:15px;bottom:auto;width:auto;height:1px}}
+.about-work{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:26px 40px}.about-work strong,.about-work li>span{display:block}.about-work strong{font-size:17px;font-weight:600;line-height:1.4}.about-work li>span{font-size:15px;color:var(--muted);margin-top:4px}
+.service-page.has-service-content>.service-cta a.scene-button,.service-cta a.scene-button{display:inline-flex;height:52px;padding:0 24px;border:0;border-radius:4px;background:var(--accent);color:#201e1b;margin-top:22px;font-size:15px}
+.service-page.has-service-content>.service-cta a.scene-button:hover,.service-cta a.scene-button:hover{background:#e5b197;color:#201e1b}
+.contact-form .button[type=submit]{height:52px;padding:0 24px;border:0;border-radius:4px;background:var(--accent);color:#201e1b;font-weight:650;font-size:15px}.contact-form .button[type=submit] span:last-child{color:inherit;font-size:18px}.contact-form .button[type=submit]:hover{background:#e5b197}
+@media(max-width:640px){.original-viewer.has-steps{display:none}.viewer-hint:has(+.has-steps){display:none}.flow-steps{display:block}.service-offer{grid-template-columns:1fr;margin-top:28px}.service-offer>div{padding:14px 0;border-bottom:1px solid var(--line)}.about-work{grid-template-columns:1fr;gap:20px}}

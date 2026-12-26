@@ -6,7 +6,7 @@ document.querySelectorAll('.original-viewer-frame').forEach(frame=>{
  let observer=null,previousWidth=0;
  function resize(){
   const doc=frame.contentDocument;if(!doc?.body)return;
-  const height=Math.ceil(Math.max(doc.body.scrollHeight,doc.documentElement.scrollHeight));
+  const height=Math.ceil(doc.body.getBoundingClientRect().height);
   if(Math.abs(frame.getBoundingClientRect().height-height)>1)frame.style.height=height+'px';
  }
  function connect(){

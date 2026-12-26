@@ -4,6 +4,10 @@ import {services} from './seo-content.mjs';
 import {viewerExamples,viewerDocument} from './viewer-build.mjs';
 import vm from 'node:vm';
 for(const service of services){
+ if(!viewerExamples[service.slug]){
+  for(const lang of ['en','pl'])assert((await readFile(new URL(`dist/${lang}/${service.slug}/index.html`,import.meta.url),'utf8')).includes('flow-always'),service.slug+' needs its steps');
+  continue;
+ }
  const original=await readFile(new URL(`example/${viewerExamples[service.slug]}`,import.meta.url),'utf8');
  for(const lang of ['en','pl']){
   const html=await readFile(new URL(`dist/${lang}/${service.slug}/index.html`,import.meta.url),'utf8');

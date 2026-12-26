@@ -1,7 +1,7 @@
 const copy = {
   "pl": {
     "personName": "Krzysztof",
-    "backStory": "Wróć do opowieści",
+    "backStory": "Strona główna",
     "skip": "Przejdź do treści",
     "navServices": "Jak pomagam",
     "navAbout": "O mnie",
@@ -152,7 +152,7 @@ const copy = {
   },
   "en": {
     "personName": "Chris",
-    "backStory": "Back to the story",
+    "backStory": "Home",
     "skip": "Skip to content",
     "navServices": "How I help",
     "navAbout": "About me",
@@ -340,6 +340,12 @@ function render(){
      const urgencyIndex=copy[oldLanguage]?.urgencies.indexOf(values.get('urgency'))??0;
      form.elements.namedItem('urgency').selectedIndex=Math.max(0,urgencyIndex);
    }
+   // Continue the conversation started on the consulting page.
+   try{
+     const answers=sessionStorage.getItem('toume-conversation'),problem=form.elements.namedItem('problem');
+     if(answers&&!problem.value)problem.value=answers;
+     sessionStorage.removeItem('toume-conversation');
+   }catch{}
    form.addEventListener('submit',async event=>{
      event.preventDefault();
      if(sending)return;

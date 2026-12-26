@@ -1,40 +1,409 @@
+// Service page copy. Keep each section to one or two short sentences, without jargon.
 export const services = [
-  {slug:'technology-consulting',en:{name:'Technology consulting',title:'Technology Consulting for Business Systems & Operations | toumé',h1:'Independent technology consulting focused on how your business actually works.',intro:'When tools, processes and priorities no longer fit together, another software purchase may not solve the problem. I help you understand the situation and choose a practical next step.',sections:[['When to bring in a technology consultant','You may be planning a change, dealing with repeated operational friction or deciding whether to replace a system. An independent view helps distinguish the business need from the proposed technology.'],['What we examine','We start with your goals, the people doing the work and the constraints you need to respect. Then we look at business systems, data, infrastructure, costs and the handoffs between them.'],['Advice before a technology choice','I am not tied to a particular technology stack. The recommendation may be a clearer workflow, an integration, a technology audit or a system design. Automation and AI are options where they serve the goal.'],['How the engagement starts','Bring the decision you are facing and the information you already have. We agree on the question, scope and deliverable before work begins. A consultation can stand on its own; implementation support is scoped separately.'],['What you receive','A clearer description of the problem, the options worth considering and a practical direction. If more evidence is needed, I explain what to examine next rather than presenting assumptions as findings.']]},pl:{name:'Doradztwo technologiczne',title:'Doradztwo technologiczne dla firm i procesów | toumé',h1:'Niezależne doradztwo technologiczne oparte na tym, jak naprawdę działa Twoja firma.',intro:'Gdy narzędzia, procesy i priorytety przestają do siebie pasować, zakup kolejnego programu nie musi rozwiązać problemu. Pomagam zrozumieć sytuację i wybrać sensowny kolejny krok.',sections:[['Kiedy warto zaprosić doradcę','Gdy planujesz zmianę, powracają problemy operacyjne lub zastanawiasz się nad wymianą systemu. Niezależne spojrzenie pomaga oddzielić potrzebę biznesową od proponowanej technologii.'],['Co sprawdzamy','Zaczynamy od celów, ludzi wykonujących pracę i ograniczeń. Potem przyglądamy się systemom, danym, infrastrukturze, kosztom i przekazywaniu pracy między zespołami.'],['Doradztwo przed wyborem technologii','Nie jestem przywiązany do konkretnego zestawu narzędzi. Rekomendacją może być prostszy proces, integracja, audyt lub projekt systemu. Automatyzacja i AI są opcjami, jeśli służą celowi.'],['Jak zaczynamy','Opowiedz o decyzji, przed którą stoisz, i pokaż informacje, które już masz. Przed rozpoczęciem pracy ustalamy pytanie, zakres i rezultat. Konsultacja może być samodzielnym zadaniem, a wdrożenie ustalamy osobno.'],['Co otrzymujesz','Czytelny opis problemu, warianty warte rozważenia i praktyczny kierunek. Jeśli potrzeba więcej dowodów, wskazuję, co zbadać, zamiast przedstawiać założenia jako ustalenia.']]}},
-  {slug:'technology-audit',en:{name:'Technology audit',title:'Technology Audit for Business Systems & Processes | toumé',h1:'Independent technology audit of systems, workflows, data and infrastructure.',intro:'A technology audit establishes what is happening, where the risks and bottlenecks are, and which changes deserve attention. It begins with evidence and business context.',sections:[['What is a technology audit?','An audit is a scoped assessment of the current state. It connects technical findings to the way your business operates, so recommendations address the cause of a problem rather than its most visible symptom.'],['People and workflow','I examine how work moves, where decisions are made and where handoffs introduce delays or repeated effort. A software issue may originate in the workflow around it.'],['Infrastructure, software and data','The scope can cover hardware, networks, applications, integrations, data quality, access and operational dependencies. Evidence may include documentation, interviews, system inventories and agreed technical checks.'],['Automation, AI, risk and cost','We assess existing automations, the quality of their inputs and their failure paths. Costs, ownership, recovery, contractual constraints and security concerns are considered alongside potential efficiency gains.'],['What you receive','Depending on the agreed scope: a current-state assessment, a dependency map, documented findings, risks and priorities. Recommendations distinguish evidence, assumptions and open questions.'],['Remote audit','Discovery, evidence collection and review can be carried out remotely. On-site observation can be included where physical infrastructure or operational context makes it useful.'],['Does an audit require replacing systems?','No. Improving a workflow, removing a redundant step or clarifying ownership may be more useful than buying new software.'],['Is this a certification or compliance audit?','This is an operational and technology assessment. Formal certification, legal opinions and specialist assurance require their own scope and the appropriate specialists.']]},pl:{name:'Audyt technologiczny',title:'Audyt technologiczny systemów i procesów firmy | toumé',h1:'Niezależny audyt systemów, procesów, danych i infrastruktury.',intro:'Audyt technologiczny ustala, co się dzieje, gdzie są ryzyka i wąskie gardła oraz jakie zmiany zasługują na uwagę. Zaczyna się od dowodów i kontekstu biznesowego.',sections:[['Czym jest audyt technologiczny?','To ocena obecnej sytuacji w uzgodnionym zakresie. Łączy ustalenia techniczne ze sposobem działania firmy, aby rekomendacje dotyczyły przyczyny problemu, a nie tylko jego widocznych objawów.'],['Ludzie i procesy','Sprawdzam przepływ pracy, miejsca podejmowania decyzji oraz przekazywanie zadań, które powoduje opóźnienia lub powtarzanie pracy. Problem z programem może wynikać z otaczającego go procesu.'],['Infrastruktura, oprogramowanie i dane','Zakres może obejmować sprzęt, sieci, aplikacje, integracje, jakość danych, dostęp i zależności operacyjne. Dowodami mogą być dokumentacja, rozmowy, inwentaryzacja i uzgodnione kontrole techniczne.'],['Automatyzacja, AI, ryzyko i koszty','Oceniamy działające automatyzacje, jakość danych wejściowych i obsługę błędów. Koszty, odpowiedzialność, odtwarzanie działania, umowy i bezpieczeństwo analizujemy razem z możliwościami usprawnień.'],['Co otrzymujesz','Zależnie od zakresu: ocenę stanu obecnego, mapę zależności, udokumentowane ustalenia, ryzyka i priorytety. Rekomendacje rozróżniają dowody, założenia i pytania wymagające dalszej analizy.'],['Audyt zdalny','Poznanie firmy, zbieranie dowodów i weryfikacja mogą odbywać się zdalnie. Obserwację na miejscu uwzględniamy, gdy przydaje się ocena fizycznej infrastruktury lub sposobu pracy.'],['Czy audyt oznacza wymianę systemów?','Nie. Poprawa procesu, usunięcie zbędnego kroku lub ustalenie odpowiedzialności mogą być bardziej przydatne niż nowy program.'],['Czy to audyt certyfikacyjny lub zgodności?','To ocena operacyjna i technologiczna. Certyfikacja, opinia prawna i specjalistyczne poświadczenia wymagają osobnego zakresu oraz odpowiednich specjalistów.']]}},
-  {slug:'systems-process-mapping',en:{name:'Systems & Process Mapping',title:'Systems & Process Mapping for Businesses | toumé',h1:'See how your people, processes, systems and data actually connect.',intro:'A system map makes the connections around a problem visible. It supports audit and design by showing how a change in one part of the business can affect the rest.',sections:[['Dependencies that are easy to miss','Work may depend on an undocumented export, a shared account, a spreadsheet or one person who knows how a handoff works. We identify these operational dependencies and where they create single points of failure.'],['Data flows and handoffs','We map where information starts, which systems transform it and who uses the result. This helps explain duplicated entry, inconsistent records and delays between teams.'],['A useful map, not a wall of boxes','The level of detail follows the decision you need to make. A business overview and a technical integration map serve different audiences. The map records the evidence behind connections and the gaps still to verify.'],['Impact analysis before implementation','Before changing a tool or automating a step, we examine upstream inputs, downstream consumers, ownership and recovery. The map helps design a migration path and choose where validation is needed.'],['What you receive','An agreed view of the current system, the important dependencies and the questions a proposed change raises. Mapping can be a standalone engagement or part of a technology audit or system design.']]},pl:{name:'Mapowanie systemów i procesów',title:'Mapowanie systemów i procesów biznesowych | toumé',h1:'Zobacz, jak naprawdę łączą się ludzie, procesy, systemy i dane.',intro:'Mapa systemu ujawnia połączenia wokół problemu. Wspiera audyt i projektowanie, pokazując, jak zmiana w jednej części firmy wpływa na pozostałe.',sections:[['Zależności, które łatwo przeoczyć','Praca może zależeć od nieopisanego eksportu, wspólnego konta, arkusza lub jednej osoby znającej sposób przekazania zadania. Wskazujemy te zależności i pojedyncze punkty awarii.'],['Przepływy danych i przekazywanie pracy','Mapujemy źródła informacji, systemy, które je przetwarzają, oraz odbiorców wyników. Pomaga to wyjaśnić wielokrotne wpisywanie danych, niespójne rekordy i opóźnienia między zespołami.'],['Użyteczna mapa zamiast ściany prostokątów','Poziom szczegółowości dopasowujemy do decyzji. Przegląd biznesowy i techniczna mapa integracji mają różnych odbiorców. Zapisujemy podstawę ustaleń oraz luki wymagające weryfikacji.'],['Analiza wpływu przed wdrożeniem','Przed zmianą narzędzia lub automatyzacją kroku sprawdzamy dane wejściowe, odbiorców wyników, odpowiedzialność i odtwarzanie działania. Mapa pomaga zaplanować migrację i weryfikację.'],['Co otrzymujesz','Uzgodniony obraz obecnego systemu, istotne zależności i pytania wynikające z proponowanej zmiany. Mapowanie może być osobnym zadaniem lub częścią audytu i projektowania.']]}},
-  {slug:'automation-ai',en:{name:'Automation & AI',title:'Business Automation & AI Consulting | toumé',h1:'Automation and AI where they create a real operational advantage.',intro:'The starting point is the work you need to improve. We examine the process, its inputs and its exceptions before deciding whether automation or AI belongs in the solution.',sections:[['Understand the process first','An automation can make a broken process fail faster. We look at unnecessary steps, unclear ownership and unreliable inputs before building around them. Sometimes simplifying the workflow is the right first move.'],['Deterministic systems and AI','Clear rules and repeatable operations usually call for deterministic logic. AI can help with analysis and complex information where variability is useful. Human judgment remains central to conclusions and consequential decisions.'],['Integration with existing systems','An isolated demo is not an operating process. We consider how the automation receives data, connects to existing tools, handles permissions and returns results to the people who need them.'],['Reliability in production','We design for exceptions, failure handling, monitoring, recovery and ownership. Costs and dependencies matter as much as a successful demonstration. The implementation scope follows the level of reliability the business needs.'],['What you receive','A justified recommendation, a proposed workflow and a practical implementation path. Where agreed, I can help build and integrate the solution, then review the outcome against the original goals.']]},pl:{name:'Automatyzacja i AI',title:'Automatyzacja procesów i doradztwo AI dla firm | toumé',h1:'Automatyzacja i AI tam, gdzie dają realną przewagę operacyjną.',intro:'Zaczynamy od pracy, którą chcesz usprawnić. Analizujemy proces, dane wejściowe i wyjątki, zanim zdecydujemy, czy rozwiązanie wymaga automatyzacji lub AI.',sections:[['Najpierw zrozumienie procesu','Automatyzacja może przyspieszyć błędy wadliwego procesu. Zanim zaczniemy budować, sprawdzamy zbędne kroki, niejasną odpowiedzialność i niewiarygodne dane. Czasem najlepszym początkiem jest uproszczenie pracy.'],['Systemy deterministyczne i AI','Jasne reguły i powtarzalne operacje zwykle wymagają logiki deterministycznej. AI może wspierać analizę i pracę ze złożonymi informacjami tam, gdzie przydaje się elastyczność. Ocena wniosków i ważne decyzje pozostają po stronie człowieka.'],['Integracja z obecnymi systemami','Samodzielne demo nie jest jeszcze działającym procesem. Uwzględniamy pobieranie danych, połączenia z narzędziami, uprawnienia i przekazanie wyników właściwym osobom.'],['Niezawodność w produkcji','Projektujemy obsługę wyjątków, błędów, monitoring, odzyskiwanie działania i odpowiedzialność. Koszty i zależności są równie ważne jak udana demonstracja. Zakres wdrożenia dopasowujemy do potrzebnej niezawodności.'],['Co otrzymujesz','Uzasadnioną rekomendację, proponowany proces i praktyczną drogę wdrożenia. W uzgodnionym zakresie pomagam zbudować i zintegrować rozwiązanie, a następnie sprawdzić efekty względem celów.']]}},
-  {slug:'implementation-support',en:{name:'Implementation support',title:'Technology Implementation & Integration Support | toumé',h1:'From design to reliable implementation.',intro:'A prototype proves that something can work. Production proves that it can be relied on. Implementation connects the design to the people and systems that will operate it.',sections:[['From the target state to a practical plan','We turn the design into an agreed scope, priorities, dependencies and delivery steps. Existing contracts, budgets, team capacity and operational constraints shape the rollout.'],['Build, integrate and coordinate','I can implement parts of the solution, support your team or coordinate the right specialists. Responsibilities and ownership are agreed before work begins. You can also take the design to your own delivery team.'],['Design for failure and recovery','Implementation considers how the solution fails, recovers, scales and fits into surrounding systems. Security, access, monitoring, costs and recovery are part of the work rather than items left for after launch.'],['Rollout and handover','We agree how the change will be introduced, who will operate it and how to recognise a problem. Where appropriate, the plan includes staged rollout, validation and a recovery path.'],['Review against the original goals','A working deployment is not the only measure of success. We review whether the change addresses the business goal, record outstanding issues and update the understanding of the current system.']]},pl:{name:'Wsparcie wdrożenia',title:'Wdrożenia technologiczne i wsparcie integracji | toumé',h1:'Od projektu do niezawodnego wdrożenia.',intro:'Prototyp dowodzi, że coś może działać. Produkcja dowodzi, że można na tym polegać. Wdrożenie łączy projekt z ludźmi i systemami, które będą z niego korzystać.',sections:[['Od stanu docelowego do planu','Przekładamy projekt na uzgodniony zakres, priorytety, zależności i etapy realizacji. Umowy, budżet, dostępność zespołu i ograniczenia operacyjne wpływają na plan uruchomienia.'],['Budowa, integracja i koordynacja','Mogę wdrożyć część rozwiązania, wesprzeć Twój zespół lub skoordynować odpowiednich specjalistów. Zadania i odpowiedzialność ustalamy przed pracą. Możesz również przekazać projekt własnemu zespołowi.'],['Awarie i odtwarzanie działania','Wdrożenie uwzględnia błędy, powrót do działania, skalowanie i dopasowanie do otaczających systemów. Bezpieczeństwo, dostęp, monitoring, koszty i odzyskiwanie działania są częścią pracy przed uruchomieniem.'],['Uruchomienie i przekazanie','Ustalamy sposób wprowadzenia zmiany, odpowiedzialność za działanie i rozpoznawanie problemów. Gdy ma to zastosowanie, plan obejmuje etapowe uruchomienie, weryfikację i drogę powrotu po awarii.'],['Weryfikacja względem pierwotnych celów','Samo uruchomienie nie jest jedyną miarą sukcesu. Sprawdzamy, czy zmiana odpowiada na cel biznesowy, zapisujemy otwarte kwestie i aktualizujemy obraz obecnego systemu.']]}}
-];
-services.splice(3,0,{
- slug:'workflows-pipelines',
- en:{
-  name:'Workflows & Pipelines',
-  title:'Workflow & Production Pipeline Consulting | toumé',
-  h1:'Workflows and pipelines that keep people, systems and data moving together.',
-  intro:'A workflow is how work moves from one step to the next. A pipeline connects the stages, tools and data needed to produce a result. I help design and improve both, from everyday operations to complex production environments.',
-  sections:[
-   ['Handoffs between people and systems','A task can be finished in one tool while the next team is still waiting for an email, an export or an approval. We examine who passes what to whom, what makes the next step ready and where responsibility becomes unclear.'],
-   ['Data flows and dependencies','We follow information from its source through transformations, storage and delivery. The aim is to understand which inputs each step needs, where records can become inconsistent and which downstream work depends on a result.'],
-   ['Operational workflows and production pipelines','This can mean an internal approval process, a service delivery workflow or a production pipeline connecting creative tools, files, versions and teams. My experience includes advertising and VFX, but the design starts with the specifics of your work.'],
-   ['Bottlenecks and repeated manual steps','We look for queues, duplicate entry, recurring exports and work that has to be checked or repaired repeatedly. Before automating a step, we ask whether it is necessary and whether its inputs and rules are reliable enough.'],
-   ['Automation that fits the whole process','Useful automation connects to the surrounding workflow. We define triggers, expected outputs, exceptions and human review points. Clear rules remain deterministic; AI can assist where it adds value without replacing judgment.'],
-   ['Reliability and failure handling','We consider what happens when a file is missing, an integration is unavailable or a stage only partially completes. Ownership, monitoring, safe recovery and ways to avoid duplicate work belong in the design. The detail depends on the risk and operational requirements.'],
-   ['What you receive','Depending on the agreed scope, the work can deliver a current workflow map, identified bottlenecks, a proposed pipeline design, priorities and an implementation path. I can also help build or integrate the changes and review them against the original goals.']
-  ]
+ {
+  "slug": "technology-consulting",
+  "en": {
+   "name": "Technology consulting",
+   "title": "Technology Consulting for Business Systems & Operations | toumé",
+   "h1": "Independent technology consulting focused on how your business actually works.",
+   "intro": "Another software purchase may not solve the problem. I help you understand what is really going on and choose a sensible next step.",
+   "sections": [
+    [
+     "When to bring in a consultant",
+     "When you plan a change, the same problem keeps coming back, or you are not sure a system needs replacing."
+    ],
+    [
+     "What we examine",
+     "Your goals and constraints first. Then systems, data, costs and the way work passes between teams."
+    ],
+    [
+     "Advice before a technology choice",
+     "I am not tied to any tool or vendor. The answer may be a simpler process, an integration or a new system."
+    ],
+    [
+     "How we start",
+     "Tell me which decision you are facing. We agree on the question, the scope and the result before work begins."
+    ],
+    [
+     "What you receive",
+     "A clear description of the problem, the options worth considering and a recommended direction."
+    ]
+   ],
+   "deliverable": "A clear description of the problem and a recommended direction"
+  },
+  "pl": {
+   "name": "Doradztwo technologiczne",
+   "title": "Doradztwo technologiczne dla firm i procesów | toumé",
+   "h1": "Niezależne doradztwo technologiczne oparte na tym, jak naprawdę działa Twoja firma.",
+   "intro": "Zakup kolejnego programu nie musi rozwiązać problemu. Pomagam zrozumieć, co naprawdę się dzieje, i wybrać sensowny następny krok.",
+   "sections": [
+    [
+     "Kiedy warto zaprosić doradcę",
+     "Gdy planujesz zmianę, ten sam problem ciągle wraca albo nie masz pewności, czy system trzeba wymienić."
+    ],
+    [
+     "Co sprawdzamy",
+     "Najpierw cele i ograniczenia. Potem systemy, dane, koszty i to, jak praca przechodzi między zespołami."
+    ],
+    [
+     "Rada przed wyborem technologii",
+     "Nie jestem związany z żadnym narzędziem ani dostawcą. Odpowiedzią może być prostszy proces, połączenie systemów albo nowe rozwiązanie."
+    ],
+    [
+     "Jak zaczynamy",
+     "Powiedz, przed jaką decyzją stoisz. Pytanie, zakres i rezultat ustalamy przed rozpoczęciem pracy."
+    ],
+    [
+     "Co otrzymujesz",
+     "Jasny opis problemu, warianty warte rozważenia i rekomendowany kierunek."
+    ]
+   ],
+   "deliverable": "Jasny opis problemu i rekomendowany kierunek"
+  }
  },
- pl:{
-  name:'Workflow i Pipeline',
-  title:'Projektowanie workflow i pipeline’ów produkcyjnych | toumé',
-  h1:'Workflow i pipeline, które łączą ludzi, systemy i dane w sprawny przepływ pracy.',
-  intro:'Workflow to sposób, w jaki praca przechodzi między kolejnymi krokami. Pipeline łączy etapy, narzędzia i dane potrzebne do uzyskania rezultatu. Pomagam projektować i usprawniać oba, od codziennych operacji po złożone środowiska produkcyjne.',
-  sections:[
-   ['Przekazywanie pracy między ludźmi i systemami','Zadanie może być zakończone w jednym narzędziu, a kolejny zespół nadal czekać na e-mail, eksport lub akceptację. Sprawdzamy, kto przekazuje co i komu, kiedy można rozpocząć następny krok oraz gdzie rozmywa się odpowiedzialność.'],
-   ['Przepływ danych i zależności','Śledzimy informacje od źródła przez przetwarzanie i przechowywanie po odbiorcę. Ustalamy, jakich danych potrzebuje każdy etap, gdzie powstają niespójności i które zadania zależą od danego wyniku.'],
-   ['Workflow operacyjne i pipeline’y produkcyjne','Może to być wewnętrzny proces akceptacji, realizacja usługi lub pipeline produkcyjny łączący narzędzia kreatywne, pliki, wersje i zespoły. Mam doświadczenie w reklamie i VFX, ale projekt zaczyna się od specyfiki Twojej pracy.'],
-   ['Wąskie gardła i powtarzalne ręczne kroki','Szukamy kolejek, wielokrotnego wpisywania danych, cyklicznych eksportów i zadań wymagających ciągłego sprawdzania lub naprawiania. Przed automatyzacją ustalamy, czy dany krok jest potrzebny oraz czy jego dane i reguły są dostatecznie wiarygodne.'],
-   ['Automatyzacja dopasowana do całego procesu','Przydatna automatyzacja współpracuje z otoczeniem. Określamy warunki uruchomienia, oczekiwane wyniki, wyjątki i miejsca weryfikacji przez człowieka. Jasne reguły pozostają deterministyczne; AI może wspierać pracę tam, gdzie daje wartość bez zastępowania oceny.'],
-   ['Niezawodność i obsługa błędów','Uwzględniamy brak pliku, niedostępność integracji lub częściowe wykonanie etapu. Odpowiedzialność, monitoring, bezpieczne wznowienie i unikanie podwójnej pracy są częścią projektu. Szczegółowość dopasowujemy do ryzyka i wymagań operacyjnych.'],
-   ['Co otrzymujesz','Zależnie od ustalonego zakresu: mapę obecnego workflow, opis wąskich gardeł, projekt pipeline’u, priorytety i drogę wdrożenia. Mogę również pomóc zbudować lub zintegrować zmiany i sprawdzić efekty względem pierwotnych celów.']
-  ]
+ {
+  "slug": "technology-audit",
+  "en": {
+   "name": "Technology audit",
+   "title": "Technology Audit for Business Systems & Processes | toumé",
+   "h1": "Independent technology audit of systems, workflows, data and infrastructure.",
+   "intro": "The audit shows what works, what doesn’t and why. It relies on evidence from your company, not on assumptions.",
+   "sections": [
+    [
+     "What is a technology audit?",
+     "An assessment of your current situation within an agreed scope. It looks for the cause of a problem, not only its symptoms."
+    ],
+    [
+     "People and workflow",
+     "How work moves, who makes decisions and where tasks wait or get repeated."
+    ],
+    [
+     "Infrastructure, software and data",
+     "Hardware, networks, applications, integrations, access and data quality."
+    ],
+    [
+     "Automation, AI, risk and cost",
+     "Whether existing automations are reliable, what they cost and what happens when they fail."
+    ],
+    [
+     "What you receive",
+     "A list of the problems found, with recommended ways to fix them. Facts are kept separate from assumptions."
+    ],
+    [
+     "Remote audit",
+     "Everything can be done remotely. I come on site when the infrastructure or the work needs to be seen in person."
+    ],
+    [
+     "Does an audit mean replacing systems?",
+     "No. Improving a process or removing a needless step often helps more than new software."
+    ],
+    [
+     "Is this a certification or compliance audit?",
+     "No. It is an operational and technology assessment. Certification and legal opinions require the appropriate specialists."
+    ]
+   ],
+   "deliverable": "A list of problems with recommended fixes"
+  },
+  "pl": {
+   "name": "Audyt technologiczny",
+   "title": "Audyt technologiczny systemów i procesów firmy | toumé",
+   "h1": "Niezależny audyt systemów, procesów, danych i infrastruktury.",
+   "intro": "Audyt pokazuje, co działa, co nie działa i dlaczego. Opiera się na dowodach z Twojej firmy, a nie na założeniach.",
+   "sections": [
+    [
+     "Czym jest audyt technologiczny?",
+     "To ocena obecnej sytuacji w ustalonym zakresie. Szuka przyczyny problemu, a nie tylko jego objawów."
+    ],
+    [
+     "Ludzie i procesy",
+     "Jak płynie praca, kto podejmuje decyzje oraz gdzie zadania czekają lub się powtarzają."
+    ],
+    [
+     "Infrastruktura, programy i dane",
+     "Sprzęt, sieci, aplikacje, połączenia między nimi, dostępy i jakość danych."
+    ],
+    [
+     "Automatyzacja, AI, ryzyko i koszty",
+     "Czy obecne automatyzacje są niezawodne, ile kosztują i co się dzieje, gdy zawiodą."
+    ],
+    [
+     "Co otrzymujesz",
+     "Listę znalezionych problemów i rekomendowane sposoby naprawy. Fakty oddzielam od założeń."
+    ],
+    [
+     "Audyt zdalny",
+     "Całość można przeprowadzić zdalnie. Przyjeżdżam, gdy trzeba zobaczyć infrastrukturę lub pracę na żywo."
+    ],
+    [
+     "Czy audyt oznacza wymianę systemów?",
+     "Nie. Poprawa procesu lub usunięcie zbędnego kroku często daje więcej niż nowy program."
+    ],
+    [
+     "Czy to audyt certyfikacyjny lub zgodności?",
+     "Nie. To ocena operacyjna i technologiczna. Certyfikacja i opinie prawne wymagają odpowiednich specjalistów."
+    ]
+   ],
+   "deliverable": "Lista problemów i rekomendowane sposoby naprawy"
+  }
+ },
+ {
+  "slug": "systems-process-mapping",
+  "en": {
+   "name": "Systems & Process Mapping",
+   "title": "Systems & Process Mapping for Businesses | toumé",
+   "h1": "See how your people, processes, systems and data actually connect.",
+   "intro": "The map makes hidden connections visible, so you know what else will be affected before you change anything.",
+   "sections": [
+    [
+     "Dependencies that are easy to miss",
+     "Work can depend on one spreadsheet, a shared account or a person who knows how things are done. I show where that is a risk."
+    ],
+    [
+     "How data and work move",
+     "Where information starts, who changes it and who uses the result. This explains repeated entry and conflicting records."
+    ],
+    [
+     "A useful map, not a wall of boxes",
+     "The level of detail follows the decision you need to make: a simple overview for management, a precise one for technical teams."
+    ],
+    [
+     "Check the impact before a change",
+     "Before replacing a tool, we check what relies on it and how to go back if something fails."
+    ],
+    [
+     "What you receive",
+     "An agreed picture of how your company works, its key dependencies and the open questions."
+    ]
+   ],
+   "deliverable": "A map of your company’s systems and key dependencies"
+  },
+  "pl": {
+   "name": "Mapowanie systemów i procesów",
+   "title": "Mapowanie systemów i procesów biznesowych | toumé",
+   "h1": "Zobacz, jak naprawdę łączą się ludzie, procesy, systemy i dane.",
+   "intro": "Mapa ujawnia ukryte połączenia. Dzięki niej wiesz, na co jeszcze wpłynie zmiana, zanim ją wprowadzisz.",
+   "sections": [
+    [
+     "Zależności, które łatwo przeoczyć",
+     "Praca może zależeć od jednego arkusza, wspólnego konta lub osoby, która „wie, jak to zrobić”. Pokazuję, gdzie to jest ryzyko."
+    ],
+    [
+     "Jak płyną dane i praca",
+     "Skąd pochodzą informacje, kto je zmienia i kto z nich korzysta. To wyjaśnia wielokrotne wpisywanie i sprzeczne dane."
+    ],
+    [
+     "Użyteczna mapa zamiast ściany prostokątów",
+     "Szczegółowość zależy od decyzji: prosty obraz dla zarządu, dokładny dla zespołu technicznego."
+    ],
+    [
+     "Sprawdzenie skutków przed zmianą",
+     "Zanim wymienisz narzędzie, sprawdzamy, co od niego zależy i jak wrócić, jeśli coś zawiedzie."
+    ],
+    [
+     "Co otrzymujesz",
+     "Uzgodniony obraz działania firmy, najważniejsze zależności i pytania do rozstrzygnięcia."
+    ]
+   ],
+   "deliverable": "Mapa systemów firmy i najważniejszych zależności"
+  }
+ },
+ {
+  "slug": "workflows-pipelines",
+  "en": {
+   "name": "Workflows & Pipelines",
+   "title": "Workflow & Production Pipeline Consulting | toumé",
+   "h1": "Workflows and pipelines that keep people, systems and data moving together.",
+   "intro": "A workflow is how work moves from step to step. A pipeline connects the tools and data behind it. I design and improve both.",
+   "sections": [
+    [
+     "Handoffs between people and systems",
+     "One team has finished, the next is still waiting for an email or an approval. We establish who passes what to whom, and when."
+    ],
+    [
+     "Data flows and dependencies",
+     "We check which data each step needs and where it stops matching."
+    ],
+    [
+     "Everyday operations and production",
+     "From internal approvals to production pipelines with files, versions and teams. My experience comes from advertising and VFX."
+    ],
+    [
+     "Bottlenecks and manual steps",
+     "We look for queues, retyping and work that keeps needing repair. First we ask whether the step is needed at all."
+    ],
+    [
+     "Automation that fits the whole process",
+     "We define what starts it, what the result should be and where a person checks it."
+    ],
+    [
+     "Reliability",
+     "We plan for a missing file or an unavailable system, so work can resume safely."
+    ],
+    [
+     "What you receive",
+     "A map of the current process, its bottlenecks and a plan for improvement. I can also help carry it out."
+    ]
+   ],
+   "deliverable": "A map of the process, its bottlenecks and a plan for improvement"
+  },
+  "pl": {
+   "name": "Workflow i Pipeline",
+   "title": "Projektowanie workflow i pipeline’ów produkcyjnych | toumé",
+   "h1": "Workflow i pipeline, które łączą ludzi, systemy i dane w sprawny przepływ pracy.",
+   "intro": "Workflow to droga, którą praca przechodzi krok po kroku. Pipeline łączy narzędzia i dane, które za nią stoją. Projektuję i usprawniam oba.",
+   "sections": [
+    [
+     "Przekazywanie pracy",
+     "Jeden zespół skończył, drugi wciąż czeka na e-mail lub akceptację. Ustalamy, kto, co i kiedy przekazuje."
+    ],
+    [
+     "Przepływ danych",
+     "Sprawdzamy, jakich danych potrzebuje każdy krok i gdzie przestają się zgadzać."
+    ],
+    [
+     "Codzienna praca i produkcja",
+     "Od wewnętrznych akceptacji po produkcję z wieloma plikami, wersjami i zespołami. Moje doświadczenie pochodzi z reklamy i VFX."
+    ],
+    [
+     "Wąskie gardła i ręczne kroki",
+     "Szukamy kolejek, przepisywania danych i pracy, którą ciągle trzeba poprawiać. Najpierw pytamy, czy dany krok jest w ogóle potrzebny."
+    ],
+    [
+     "Automatyzacja dopasowana do całości",
+     "Określamy, co ją uruchamia, jaki ma być wynik i gdzie sprawdza go człowiek."
+    ],
+    [
+     "Niezawodność",
+     "Przewidujemy brak pliku lub niedostępny system, żeby praca mogła bezpiecznie ruszyć dalej."
+    ],
+    [
+     "Co otrzymujesz",
+     "Mapę obecnego procesu, jego wąskie gardła i plan usprawnień. Mogę też pomóc je wprowadzić."
+    ]
+   ],
+   "deliverable": "Mapa procesu, wąskie gardła i plan usprawnień"
+  }
+ },
+ {
+  "slug": "automation-ai",
+  "en": {
+   "name": "Automation & AI",
+   "title": "Business Automation & AI Consulting | toumé",
+   "h1": "Automation and AI where they create a real operational advantage.",
+   "intro": "We start with the work you want to improve. Only then do we decide whether it needs simple automation, AI or neither.",
+   "sections": [
+    [
+     "Understand the process first",
+     "Automating a broken process only produces mistakes faster. Sometimes the best first move is to simplify it."
+    ],
+    [
+     "Simple rules or AI",
+     "Repeatable tasks need clear rules. AI helps with language, documents and large amounts of information. Important decisions stay with people."
+    ],
+    [
+     "Connected to your systems",
+     "A demo on its own helps nobody. The automation has to receive data and deliver results to the right people."
+    ],
+    [
+     "Reliable every day",
+     "We plan for errors, monitoring and recovery, and decide who is responsible."
+    ],
+    [
+     "What you receive",
+     "A justified recommendation, a design of the new process and a plan for introducing it. I can also build it."
+    ]
+   ],
+   "deliverable": "A design of the new process and a plan for introducing it"
+  },
+  "pl": {
+   "name": "Automatyzacja i AI",
+   "title": "Automatyzacja procesów i doradztwo AI dla firm | toumé",
+   "h1": "Automatyzacja i AI tam, gdzie dają realną przewagę operacyjną.",
+   "intro": "Zaczynamy od pracy, którą chcesz usprawnić. Dopiero potem decydujemy, czy potrzebna jest prosta automatyzacja, AI, czy żadne z nich.",
+   "sections": [
+    [
+     "Najpierw zrozumienie procesu",
+     "Automatyzacja wadliwego procesu tylko przyspiesza błędy. Czasem najlepiej zacząć od jego uproszczenia."
+    ],
+    [
+     "Proste reguły czy AI",
+     "Powtarzalne zadania potrzebują jasnych reguł. AI pomaga przy tekstach, dokumentach i dużej ilości informacji. Ważne decyzje podejmują ludzie."
+    ],
+    [
+     "Połączenie z Twoimi systemami",
+     "Samo demo nikomu nie pomaga. Automatyzacja musi pobierać dane i dostarczać wynik właściwym osobom."
+    ],
+    [
+     "Niezawodność na co dzień",
+     "Planujemy obsługę błędów, nadzór i powrót do działania oraz ustalamy, kto za co odpowiada."
+    ],
+    [
+     "Co otrzymujesz",
+     "Uzasadnioną rekomendację, projekt nowego procesu i plan jego wprowadzenia. Mogę też go zbudować."
+    ]
+   ],
+   "deliverable": "Projekt nowego procesu i plan jego wprowadzenia"
+  }
+ },
+ {
+  "slug": "implementation-support",
+  "en": {
+   "name": "Implementation support",
+   "title": "Technology Implementation & Integration Support | toumé",
+   "h1": "From design to reliable implementation.",
+   "intro": "A prototype proves that something can work. Implementation makes sure people can rely on it every day.",
+   "sections": [
+    [
+     "From design to plan",
+     "We turn the design into stages, priorities and dates that fit your team and budget."
+    ],
+    [
+     "Built by me or with your team",
+     "I can build the solution, supervise your team or coordinate specialists. Responsibilities are agreed before work begins."
+    ],
+    [
+     "Ready for failure",
+     "Security, backups, monitoring and recovery are planned before launch, not after the first failure."
+    ],
+    [
+     "Launch and handover",
+     "We introduce the change in stages. Your team knows who runs it and how to spot a problem."
+    ],
+    [
+     "Checked against the goal",
+     "Launching is not enough. We check whether the change solved the problem it was meant to solve."
+    ]
+   ],
+   "deliverable": "A working solution, handed over to your team"
+  },
+  "pl": {
+   "name": "Wsparcie wdrożenia",
+   "title": "Wdrożenia technologiczne i wsparcie integracji | toumé",
+   "h1": "Od projektu do niezawodnego wdrożenia.",
+   "intro": "Prototyp dowodzi, że coś może działać. Wdrożenie sprawia, że można na tym polegać każdego dnia.",
+   "sections": [
+    [
+     "Od projektu do planu",
+     "Zamieniamy projekt na etapy, priorytety i terminy dopasowane do Twojego zespołu i budżetu."
+    ],
+    [
+     "Buduję sam lub z Twoim zespołem",
+     "Mogę zbudować rozwiązanie, nadzorować Twój zespół albo koordynować specjalistów. Odpowiedzialność ustalamy przed startem."
+    ],
+    [
+     "Gotowość na awarie",
+     "Bezpieczeństwo, kopie, nadzór i powrót do działania planujemy przed uruchomieniem, a nie po pierwszej awarii."
+    ],
+    [
+     "Uruchomienie i przekazanie",
+     "Zmianę wprowadzamy etapami. Twój zespół wie, kto za nią odpowiada i jak rozpoznać problem."
+    ],
+    [
+     "Efekt sprawdzony względem celu",
+     "Samo uruchomienie nie wystarczy. Sprawdzamy, czy zmiana rozwiązała problem, dla którego powstała."
+    ]
+   ],
+   "deliverable": "Działające rozwiązanie przekazane Twojemu zespołowi"
+  }
  }
-});
+];
