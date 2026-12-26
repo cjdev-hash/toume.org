@@ -45,7 +45,7 @@ References: [custom domain configuration](https://docs.github.com/en/pages/confi
 - `alternative.html`, `alternative.css`, `alternative.js`: guided site, translations, diagrams, and expandable experience list.
 - `contact.html`, `app.js`: bilingual enquiry form. The contact page shares the guided site's stylesheet.
 - `ja.png`: supplied portrait.
-- `video/`: homepage film, poster, and English and Polish subtitles. Self-hosted, so no third-party player loads.
+- `video/`: homepage films in English and Polish (`-pl`), with posters and subtitles. Self-hosted, so no third-party player loads.
 - `build.mjs`: static production build.
 - `server.mjs`: local preview server only; GitHub Pages needs no Node.js server.
 

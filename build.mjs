@@ -17,7 +17,7 @@ for (const file of ['logo_transp_small.png', 'logo_transp_big.png']) {
 }
 await mkdir(new URL('fonts/', output), { recursive: true });
 for (const file of ['manrope-latin.woff2', 'manrope-latin-ext.woff2']) await copyFile(new URL(`fonts/${file}`, import.meta.url), new URL(`fonts/${file}`, output));
-const film = ['toume-film.mp4', 'toume-film.webp', 'captions-en.vtt', 'captions-pl.vtt'];
+const film = ['toume-film.mp4', 'toume-film.webp', 'captions-en.vtt', 'captions-pl.vtt', 'toume-film-pl.mp4', 'toume-film-pl.webp', 'captions-pl-film.vtt'];
 await mkdir(new URL('video/', output), { recursive: true });
 for (const file of film) await copyFile(new URL(`video/${file}`, import.meta.url), new URL(`video/${file}`, output));
 for (const [source, target] of [['alternative.html', 'index.html'], ['contact.html', 'contact.html']]) {
