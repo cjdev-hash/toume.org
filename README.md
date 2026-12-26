@@ -1,6 +1,6 @@
 # toumé · toume.org
 
-A bilingual technology consulting website with a film that stays in place above eight short steps, a warm charcoal/terracotta palette, and a separate contact page. Polish introduces Krzysztof; English introduces Chris.
+A bilingual technology consulting website with a film that stays in place above nine short steps, a warm charcoal/terracotta palette, and a separate contact page. Polish introduces Krzysztof; English introduces Chris.
 
 ## Local development
 
@@ -42,7 +42,7 @@ References: [custom domain configuration](https://docs.github.com/en/pages/confi
 
 ## Files
 
-- `alternative.html`, `alternative.css`, `alternative.js`: homepage film, eight short steps and their translations. Keep each step to one heading and one sentence.
+- `alternative.html`, `alternative.css`, `alternative.js`: homepage film, nine short steps and their translations. Keep each step to one heading, two sentences and one scope line.
 - `contact.html`, `app.js`: bilingual enquiry form. The contact page shares the guided site's stylesheet.
 - `ja.png`: supplied portrait.
 - `video/`: homepage films in English and Polish (`-pl`), with posters and subtitles. Self-hosted, so no third-party player loads.

@@ -83,58 +83,81 @@ const storyCopy = {
     "studios": "Pracowałem m.in. w: Platige Image, RISE FX, Rodeo FX, Chimney, Goodbye Kansas, Jellyfish Pictures.",
     "steps": [
       {
-        "kicker": "",
+        "kicker": "Doradztwo technologiczne",
         "title": "Znajduję to, co spowalnia firmę. I to naprawiam.",
-        "text": "Upraszczam procesy, łączę systemy i automatyzuję rutynową pracę.",
-        "badge": ""
+        "text": "Jestem Krzysztof, konsultant technologiczny z ponad 15-letnim doświadczeniem w wymagających produkcjach VFX. Upraszczam procesy, łączę systemy i automatyzuję rutynową pracę.",
+        "badge": "",
+        "scope": ""
       },
       {
         "kicker": "Wyniki",
         "title": "Odzyskany czas, w liczbach.",
-        "text": "Z mojej pracy w produkcji VFX.",
-        "badge": ""
+        "text": "Z produkcji VFX, gdzie każda godzina czekania kosztuje. W Twojej firmie szukam tego samego.",
+        "badge": "",
+        "scope": ""
       },
       {
-        "kicker": "Zrozum",
-        "title": "Zaczynamy od bezpłatnej rozmowy.",
-        "text": "Często już po niej widać, gdzie mniej więcej leży problem.",
-        "badge": "Bezpłatnie"
-      },
-      {
-        "kicker": "Zbadaj",
-        "title": "Potem dokładny przegląd.",
-        "text": "Sprawdzam procesy, narzędzia i dane, żeby znaleźć dokładną przyczynę.",
-        "badge": "Płatnie"
-      },
-      {
-        "kicker": "Zaprojektuj",
-        "title": "Dostajesz listę problemów i rozwiązań.",
-        "text": "Wiesz, co nie działa i jak to naprawić.",
-        "badge": "W ramach przeglądu"
-      },
-      {
-        "kicker": "Wdróż",
-        "title": "Naprawiasz sam albo ze mną.",
-        "text": "Mogę nadzorować Twój zespół albo zrobić to za Ciebie.",
-        "badge": "Opcjonalnie"
-      },
-      {
-        "kicker": "Sprawdź",
-        "title": "Sprawdzamy efekt.",
-        "text": "Porównujemy wynik z celem z pierwszej rozmowy.",
-        "badge": ""
+        "kicker": "Metoda toumé: UADIR",
+        "title": "Understand. Audit. Design. Implement. Review.",
+        "text": "Nie zaczynam od technologii. Zaczynam od tego, jak działa Twój biznes. Pięć etapów prowadzi od pierwszej rozmowy do sprawdzonego efektu.",
+        "badge": "",
+        "scope": "Zrozumienie przed zmianą. Dowody przed założeniami."
       },
       {
         "kicker": "",
+        "title": "Najpierw rozmawiamy.",
+        "text": "Omawiamy cele, obecny sposób pracy i ograniczenia. Często już po tej rozmowie widać, gdzie mniej więcej leży problem.",
+        "badge": "Bezpłatnie",
+        "scope": "Cele, ludzie, budżet, obecne umowy"
+      },
+      {
+        "kicker": "",
+        "title": "Problemy technologiczne rzadko występują w izolacji.",
+        "text": "Powolny proces może być problemem z danymi. Niezależny przegląd pokazuje na podstawie dowodów, co działa, co nie działa i dlaczego.",
+        "badge": "Płatny przegląd",
+        "scope": "Procesy, systemy, dane, infrastruktura, ryzyka"
+      },
+      {
+        "kicker": "",
+        "title": "Konkretny plan lepszej wersji.",
+        "text": "Dostajesz listę znalezionych problemów i rekomendowane sposoby naprawy. AI wspiera moją analizę, a wnioski są moje.",
+        "badge": "W ramach przeglądu",
+        "scope": "Ustalenia, zależności, rekomendacje"
+      },
+      {
+        "kicker": "",
+        "title": "Wsparcie na Twoich zasadach.",
+        "text": "Plan możesz wdrożyć własnym zespołem, pod moim nadzorem albo zlecić to mnie. Zakres ustalamy osobno.",
+        "badge": "Opcjonalnie",
+        "scope": "Integracje, automatyzacja, AI, bezpieczeństwo"
+      },
+      {
+        "kicker": "",
+        "title": "Efekt sprawdzony względem celu.",
+        "text": "Porównujemy wynik z celami ustalonymi na początku. Jeśli coś wymaga korekty, wiemy dokładnie co.",
+        "badge": "",
+        "scope": "Cele, niezawodność, koszty"
+      },
+      {
+        "kicker": "Kontakt",
         "title": "Co Cię spowalnia?",
-        "text": "Napisz w kilku zdaniach. Pierwsza rozmowa jest bezpłatna.",
-        "badge": ""
+        "text": "Napisz, co nie działa lub przed jaką decyzją stoisz. Pierwsza rozmowa jest bezpłatna i nie wymaga technicznego opisu.",
+        "badge": "",
+        "scope": ""
       }
     ],
     "method": "Metoda toumé",
     "call": "Zacznij od bezpłatnej rozmowy",
     "about": "O mnie",
-    "portrait": "Krzysztof, założyciel toumé"
+    "portrait": "Krzysztof, założyciel toumé",
+    "scope": "Zakres",
+    "stages": [
+      "Understand",
+      "Audit",
+      "Design",
+      "Implement",
+      "Review"
+    ]
   },
   "en": {
     "experience": [
@@ -220,58 +243,81 @@ const storyCopy = {
     "studios": "I’ve worked at studios including Platige Image, RISE FX, Rodeo FX, Chimney, Goodbye Kansas, Jellyfish Pictures.",
     "steps": [
       {
-        "kicker": "",
+        "kicker": "Technology consultancy",
         "title": "I find what slows your business down. Then I fix it.",
-        "text": "I simplify processes, connect systems and automate routine work.",
-        "badge": ""
+        "text": "I’m Chris, a technology consultant with 15+ years in demanding VFX production. I simplify processes, connect systems and automate routine work.",
+        "badge": "",
+        "scope": ""
       },
       {
         "kicker": "Results",
         "title": "Time back, in numbers.",
-        "text": "From my work in VFX production.",
-        "badge": ""
+        "text": "From VFX production, where every hour of waiting costs money. I look for the same thing in your company.",
+        "badge": "",
+        "scope": ""
       },
       {
-        "kicker": "Understand",
-        "title": "We start with a free call.",
-        "text": "It is often enough to see roughly where the problem is.",
-        "badge": "Free"
-      },
-      {
-        "kicker": "Audit",
-        "title": "Then a precise review.",
-        "text": "I check your processes, tools and data to find the exact cause.",
-        "badge": "Paid"
-      },
-      {
-        "kicker": "Design",
-        "title": "You get a list of problems and fixes.",
-        "text": "You know what is wrong and how to repair it.",
-        "badge": "Included in the review"
-      },
-      {
-        "kicker": "Implement",
-        "title": "Fix it yourself, or with me.",
-        "text": "I can guide your team, or do the work for you.",
-        "badge": "Optional"
-      },
-      {
-        "kicker": "Review",
-        "title": "We check that it worked.",
-        "text": "We compare the result with the goal from our first call.",
-        "badge": ""
+        "kicker": "The toumé method: UADIR",
+        "title": "Understand. Audit. Design. Implement. Review.",
+        "text": "I don’t start with technology. I start with how your business works. Five stages lead from the first conversation to a verified result.",
+        "badge": "",
+        "scope": "Understanding before change. Evidence before assumptions."
       },
       {
         "kicker": "",
+        "title": "First, we talk.",
+        "text": "We go through your goals, current way of working and constraints. This call is often enough to see roughly where the problem lies.",
+        "badge": "Free of charge",
+        "scope": "Goals, people, budget, existing contracts"
+      },
+      {
+        "kicker": "",
+        "title": "Technology problems rarely exist in isolation.",
+        "text": "A slow process may really be a data problem. An independent review shows what works, what doesn’t and why, based on evidence.",
+        "badge": "Paid review",
+        "scope": "Processes, systems, data, infrastructure, risks"
+      },
+      {
+        "kicker": "",
+        "title": "A practical plan for a better version.",
+        "text": "You receive a list of the problems found, with recommended ways to fix them. AI supports my analysis; the conclusions are mine.",
+        "badge": "Included in the review",
+        "scope": "Findings, dependencies, recommendations"
+      },
+      {
+        "kicker": "",
+        "title": "Support on your terms.",
+        "text": "Carry out the plan with your own team, under my supervision, or have me build it. We agree on the scope separately.",
+        "badge": "Optional",
+        "scope": "Integration, automation, AI, security"
+      },
+      {
+        "kicker": "",
+        "title": "The result, checked against the goal.",
+        "text": "We compare the outcome with the goals set at the start. If something needs correcting, we know exactly what.",
+        "badge": "",
+        "scope": "Goals, reliability, costs"
+      },
+      {
+        "kicker": "Contact",
         "title": "What slows you down?",
-        "text": "Tell me in a few sentences. The first call is free.",
-        "badge": ""
+        "text": "Tell me what isn’t working or which decision you’re facing. The first call is free, and no technical brief is required.",
+        "badge": "",
+        "scope": ""
       }
     ],
     "method": "The toumé method",
     "call": "Start with a free call",
     "about": "About me",
-    "portrait": "Chris, founder of toumé"
+    "portrait": "Chris, founder of toumé",
+    "scope": "Scope",
+    "stages": [
+      "Understand",
+      "Audit",
+      "Design",
+      "Implement",
+      "Review"
+    ]
   }
 };
 let language='en';
@@ -281,9 +327,9 @@ if(['en','pl'].includes(urlLanguage))language=urlLanguage;
 if(['','index.html','alternative.html'].includes(urlLanguage))language='en';
 const main=document.querySelector('#story');
 let active=0;
-const steps=['welcome','results','understand','audit','design','implement','review','contact'];
+const steps=['welcome','results','method','understand','audit','design','implement','review','contact'];
 // Addresses used before the film became the fixed part of the page.
-const aliases={conversation:'understand',method:'understand',priorities:'understand',services:'contact',krzysztof:'contact'};
+const aliases={conversation:'understand',priorities:'method',services:'contact',krzysztof:'contact'};
 const film={
   pl:{play:'Obejrzyj film',label:'Film: agenci AI do rutynowej pracy'},
   en:{play:'Watch the film',label:'Film: AI agents for routine work'}
@@ -299,14 +345,14 @@ function setupFilm(){
   button.addEventListener('click',()=>{started();video.focus({preventScroll:true});video.play().catch(()=>{});});
 }
 function resultsPanel(t){return `<ul class="step-results">${t.results.map(item=>`<li><p><span class="visually-hidden">${t.beforeAfter[0]}: </span><span class="was">${item.before}</span> <span aria-hidden="true">→</span> <span class="visually-hidden">${t.beforeAfter[1]}: </span><strong>${item.after}</strong></p><p class="step-result-label">${item.short}</p></li>`).join('')}</ul>`;}
-// The five stages of the method, UADIR, sit on steps 2 to 6.
-function methodRail(t,current){return `<ol class="method-rail" aria-label="${t.method}">${[2,3,4,5,6].map(i=>`<li><a href="#${steps[i]}" data-step="${i}" aria-label="${t.steps[i].kicker}"${i===current?' aria-current="step"':''}>${'UADIR'[i-2]}</a></li>`).join('')}</ol>`;}
+// UADIR, the toumé method: the five stages are steps 3 to 7.
+function methodRail(t,current){return `<ol class="method-rail" aria-label="${t.method}">${t.stages.map((name,k)=>`<li${k+3===current?' class="is-current"':''}><a href="#${steps[k+3]}" data-step="${k+3}" aria-label="${name}"${k+3===current?' aria-current="step"':''}><span class="rail-letter">${name[0]}</span><span class="rail-rest">${name.slice(1)}</span></a></li>`).join('')}</ol>`;}
 function stepExtra(t,i){
   const talk=`<a class="scene-button" href="/${language}/contact/"><span>${t.call}</span><span aria-hidden="true">↗</span></a>`;
   if(i===0)return `<div class="step-actions-row">${talk}</div>`;
-  if(i===1)return '';
-  if(i===7)return `<div class="step-actions-row">${talk}<a class="scene-link" href="/${language}/about/"><span>${t.about}</span><span aria-hidden="true">→</span></a></div>`;
-  return methodRail(t,i);
+  if(i===8)return `<div class="step-actions-row">${talk}<a class="scene-link" href="/${language}/about/"><span>${t.about}</span><span aria-hidden="true">→</span></a></div>`;
+  const step=t.steps[i];
+  return step.scope?`<p class="step-scope">${i>2?`<span>${t.scope}:</span> `:''}${step.scope}</p>`:'';
 }
 function updateControls(index){
   active=index;
@@ -333,7 +379,7 @@ function render(){
   document.querySelectorAll('[data-lang]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.lang===language)));
   document.querySelector('.story-controls').setAttribute('aria-label',t.navigation);
   main.innerHTML=`<div class="stage">${filmPlayer()}<div class="steps" id="steps">${t.steps.map((step,i)=>`<section class="film-step${i===0?' is-active':''}${i===1?' step-wide':''}" id="${steps[i]}" aria-labelledby="heading-${i}">
-    <div class="step-title">${i===7?`<img class="step-portrait" src="/ja.webp" width="800" height="800" alt="${t.portrait}">`:''}<div>${step.kicker?`<p class="scene-kicker">${step.kicker}${step.badge?`<span class="step-badge">${step.badge}</span>`:''}</p>`:''}
+    ${i>1&&i<8?methodRail(t,i):''}<div class="step-title">${i===8?`<img class="step-portrait" src="/ja.webp" width="800" height="800" alt="${t.portrait}">`:''}<div>${step.kicker?`<p class="scene-kicker"><span>${step.kicker}</span></p>`:step.badge?`<p class="step-badge">${step.badge}</p>`:''}
     <${i===0?'h1':'h2'} id="heading-${i}" tabindex="-1">${step.title}</${i===0?'h1':'h2'}></div></div>
     <div class="step-body"><p class="step-text">${step.text}</p>${stepExtra(t,i)}</div>${i===1?resultsPanel(t):''}
   </section>`).join('')}</div></div>`;
