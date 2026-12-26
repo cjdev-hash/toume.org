@@ -36,12 +36,19 @@ const storyCopy = {
     "scenes": [
       {
         "kicker": "Doradztwo technologiczne",
-        "title": "Cześć, jestem<br>konsultantem technologicznym.",
-        "description": "Pomagam firmom wyjść z impasu, unowocześnić sposób pracy i przygotować się na kolejne zmiany.",
-        "aside": "Od niezależnych audytów i projektowania systemów po automatyzację, AI i wsparcie wdrożenia.",
+        "title": "Znajduję to, co<br>spowalnia firmę.<br>I to naprawiam.",
+        "description": "Jestem Krzysztof, konsultant technologiczny. Upraszczam procesy, łączę systemy i automatyzuję rutynową pracę.",
+        "aside": "Ponad 15 lat doświadczenia w wymagających produkcjach VFX. Pracuję zdalnie i na miejscu.",
         "caption": "Ludzie → procesy → systemy → dane",
-        "detail": "Właściwy kierunek",
-        "supporting": "Zaczynam od zrozumienia, jak naprawdę działa Twój biznes i jak współpracują ludzie, procesy, systemy i dane. Potem wskazuję, co spowalnia działanie, zwiększa ryzyko albo utrudnia zmianę, i pomagam znaleźć właściwy kierunek."
+        "detail": "Właściwy kierunek"
+      },
+      {
+        "kicker": "Wyniki",
+        "title": "Odzyskany czas,<br>w liczbach.",
+        "description": "To efekty mojej pracy w produkcji VFX, gdzie każda godzina czekania kosztuje. W Twojej firmie szukam tego samego: gdzie praca czeka i jak to skrócić.",
+        "aside": "Pracowałem m.in. w: Platige Image, RISE FX, Rodeo FX, Chimney, Goodbye Kansas, Jellyfish Pictures.",
+        "caption": "",
+        "detail": ""
       },
       {
         "kicker": "Konsultacja",
@@ -64,14 +71,14 @@ const storyCopy = {
         "kicker": "Projektowanie i usprawnianie",
         "title": "Zaprojektujmy<br>lepszą wersję.",
         "description": "Przekładam wnioski na konkretny projekt: architekturę, procesy, diagramy i rekomendacje. Usprawniamy istniejące rozwiązanie lub planujemy nowe.",
-        "aside": "Ocena, kontekst i odpowiedzialność pozostają po stronie człowieka. Systemy deterministyczne pozostają deterministyczne tam, gdzie niezawodność jest ważniejsza niż elastyczność.",
+        "aside": "Tam, gdzie liczy się niezawodność, stosuję proste, przewidywalne reguły.",
         "caption": "Obecna sytuacja → proponowany projekt",
         "detail": "Lepszy sposób pracy",
-        "supporting": "Korzystam ze wsparcia AI w analizie, gdy pomaga odkryć wzorce, zależności i złożoność, których zbadanie zajęłoby znacznie więcej czasu. Wnioski i rekomendacje opieram na kontekście biznesowym i dowodach."
+        "supporting": "AI pomaga mi szybciej znaleźć wzorce i zależności. Decyzje i odpowiedzialność zostają po stronie ludzi."
       },
       {
-        "kicker": "The toumé Method",
-        "title": "Understand. Audit.<br>Design. Implement.<br>Review.",
+        "kicker": "Metoda toumé",
+        "title": "Zrozum. Zbadaj.<br>Zaprojektuj. Wdróż.<br>Sprawdź.",
         "description": "Nie zaczynam od technologii. Zaczynam od tego, jak działa Twój biznes.",
         "aside": "Zrozumienie przed zmianą. Dowody przed założeniami. Projekt przed wdrożeniem. Weryfikacja przed kolejnym krokiem.",
         "caption": "UADIR",
@@ -81,19 +88,19 @@ const storyCopy = {
         "kicker": "Wsparcie wdrożenia — jeśli potrzebne",
         "title": "Pomóc Ci<br>w realizacji?",
         "description": "Mogę zbudować i zintegrować rozwiązanie, wesprzeć Twój zespół, skoordynować realizację lub dobrać specjalistów. Zakres wdrożenia ustalamy osobno; doradztwo i projekt mogą być samodzielnym rezultatem współpracy.",
-        "aside": "Bezpieczeństwo, obsługa awarii, monitoring, odpowiedzialność, odtwarzanie działania, koszty i zależności są częścią projektu. Efekt sprawdzamy względem pierwotnych celów.",
+        "aside": "Dlatego projekt obejmuje też bezpieczeństwo, monitoring, awarie i koszty.",
         "caption": "Twój plan + właściwe kompetencje",
         "detail": "Wsparcie na Twoich zasadach",
-        "supporting": "Prototyp dowodzi, że coś może działać. Produkcja dowodzi, że można na tym polegać. Wdrożenie uwzględnia nie tylko działanie rozwiązania, lecz także jego awarie, powrót do działania, skalowanie i dopasowanie do otaczających systemów."
+        "supporting": "Prototyp dowodzi, że coś może działać. Produkcja dowodzi, że można na tym polegać."
       },
       {
         "kicker": "Czym się zajmuję",
         "title": "Najpierw jasność.<br>Potem dobry krok.",
         "description": "Zwróć się do mnie, gdy coś nie działa, rozważasz zmianę lub potrzebujesz niezależnego spojrzenia przed podjęciem decyzji technologicznej.",
-        "aside": "Praca na miejscu jest dostępna, gdy przydaje się ocena fizycznej infrastruktury, obiektu lub bezpośrednia obserwacja sposobu pracy.",
+        "aside": "Przyjadę, gdy trzeba zobaczyć infrastrukturę lub sposób pracy na żywo.",
         "caption": "Najpierw doradztwo",
         "detail": "Wdrożenie, gdy ma sens",
-        "supporting": "Poznanie firmy, zbieranie dowodów, audyt, weryfikacja, projektowanie systemów i planowanie wdrożenia mogą odbywać się w pełni zdalnie.",
+        "supporting": "Poznanie firmy, audyt, projekt i plan wdrożenia mogę zrobić w pełni zdalnie.",
         "badge": "REMOTE-FIRST · NA MIEJSCU, GDY MA TO ZNACZENIE",
         "engagement": "Konsultacja, audyt, projekt usprawnień lub plan wdrożenia mogą być samodzielnymi, konkretnymi zadaniami."
       }
@@ -199,7 +206,42 @@ const storyCopy = {
       "description": "Marketplace danych treningowych dla dedykowanych modeli AI. Klient zamawia dataset, którego potrzebuje jego model, ludzie z całego świata dostarczają dane, a recenzenci sprawdzają każdą paczkę z referencją.",
       "link": "Zobacz datacrowdpool.com"
     },
-    "personLabel": "Człowiek za rekomendacjami"
+    "personLabel": "Człowiek za rekomendacjami",
+    "results": [
+      {
+        "label": "Otwieranie ciężkiej sceny",
+        "before": "3 min",
+        "after": "10 s",
+        "ratio": 0.056
+      },
+      {
+        "label": "Wysyłanie wielu ujęć",
+        "before": "1 h",
+        "after": "35 s",
+        "ratio": 0.0097
+      },
+      {
+        "label": "Oświetlenie i wstępne compo filmu krótkometrażowego",
+        "before": "200 h",
+        "after": "35 h",
+        "ratio": 0.175
+      },
+      {
+        "label": "Artyści pracujący w jednym zdalnym środowisku",
+        "before": "5",
+        "after": "25",
+        "ratio": null
+      }
+    ],
+    "seeResults": "Zobacz wyniki",
+    "beforeAfter": [
+      "Przed",
+      "Po"
+    ],
+    "personShort": [
+      "Krzysztof Dębski",
+      "Konsultant technologiczny, założyciel toumé"
+    ]
   },
   "en": {
     "experienceLabel": "More about my experience",
@@ -238,12 +280,19 @@ const storyCopy = {
     "scenes": [
       {
         "kicker": "Technology consultancy",
-        "title": "Hi, I’m a<br>technology consultant.",
-        "description": "I help businesses get unstuck, modernize how they work, and prepare for what comes next.",
-        "aside": "From independent audits and system design to automation, AI and implementation support.",
+        "title": "I find what slows<br>your business down.<br>Then I fix it.",
+        "description": "I’m Chris, a technology consultant. I simplify processes, connect systems and automate routine work.",
+        "aside": "15+ years in demanding VFX production. Working remotely, and on site when it helps.",
         "caption": "People → processes → systems → data",
-        "detail": "The right path forward",
-        "supporting": "I start by understanding how your business really works and how your people, processes, systems and data fit together. Then I identify what is slowing you down, increasing risk or getting in the way of change, and help you find the right direction."
+        "detail": "The right path forward"
+      },
+      {
+        "kicker": "Results",
+        "title": "Time back,<br>in numbers.",
+        "description": "These come from my work in VFX production, where every hour of waiting costs money. In your company I look for the same thing: where work waits, and how to shorten it.",
+        "aside": "I’ve worked at studios including Platige Image, RISE FX, Rodeo FX, Chimney, Goodbye Kansas, Jellyfish Pictures.",
+        "caption": "",
+        "detail": ""
       },
       {
         "kicker": "Consultation",
@@ -266,10 +315,10 @@ const storyCopy = {
         "kicker": "Design & redesign",
         "title": "Let’s design<br>a better version.",
         "description": "I turn the findings into a practical design: architecture, workflows, diagrams, and recommendations. We can improve what exists or plan something new.",
-        "aside": "Human judgment, context and responsibility remain central. Deterministic systems remain deterministic where reliability matters more than flexibility.",
+        "aside": "Where reliability matters most, I use simple, predictable rules.",
         "caption": "Current state → proposed design",
         "detail": "A better way of working",
-        "supporting": "I use AI as part of the analysis where it helps uncover patterns, dependencies and complexity that would otherwise take much longer to examine. The conclusions and recommendations remain grounded in the business context and evidence."
+        "supporting": "AI helps me find patterns and dependencies faster. Decisions and responsibility stay with people."
       },
       {
         "kicker": "The toumé Method",
@@ -283,19 +332,19 @@ const storyCopy = {
         "kicker": "Implementation support — if needed",
         "title": "Need help<br>putting it into practice?",
         "description": "I can build and integrate the solution, support your team, coordinate delivery or bring in the right specialists. We agree on the implementation scope separately; advice and design can also stand on their own.",
-        "aside": "Security, failure handling, monitoring, ownership, recovery, costs and dependencies are part of the design. We review the result against the original goals.",
+        "aside": "So the design also covers security, monitoring, failures and costs.",
         "caption": "Your plan + the right expertise",
         "detail": "Support on your terms",
-        "supporting": "A prototype proves that something can work. Production proves that it can be relied on. Implementation considers not only how the solution works, but how it fails, recovers, scales and fits into the systems around it."
+        "supporting": "A prototype proves that something can work. Production proves that it can be relied on."
       },
       {
         "kicker": "What I actually do",
         "title": "Clarity first.<br>Then the right next step.",
         "description": "Reach out to me when something is not working, when you are considering a change, or when you need an independent view before making a technology decision.",
-        "aside": "On-site work is available when physical infrastructure, facilities or direct operational observation make it useful.",
+        "aside": "I come on site when the infrastructure or the work itself needs to be seen in person.",
         "caption": "Consulting first",
         "detail": "Implementation when useful",
-        "supporting": "Discovery, evidence collection, audit, review, system design and implementation planning can all be carried out fully remotely.",
+        "supporting": "Discovery, audit, design and implementation planning can all be done remotely.",
         "badge": "REMOTE-FIRST · ON-SITE WHEN IT MATTERS",
         "engagement": "A consultation, audit, redesign or implementation plan can each be useful pieces of work on their own."
       }
@@ -401,7 +450,42 @@ const storyCopy = {
       "description": "A marketplace for custom AI training data. Clients order the dataset their model needs, people around the world provide it, and reviewers check every package against a reference.",
       "link": "Visit datacrowdpool.com"
     },
-    "personLabel": "The person behind"
+    "personLabel": "The person behind",
+    "results": [
+      {
+        "label": "Opening a heavy scene",
+        "before": "3 min",
+        "after": "10 s",
+        "ratio": 0.056
+      },
+      {
+        "label": "Submitting a batch of shots",
+        "before": "1 h",
+        "after": "35 s",
+        "ratio": 0.0097
+      },
+      {
+        "label": "Lighting and pre-comp for a short film",
+        "before": "200 h",
+        "after": "35 h",
+        "ratio": 0.175
+      },
+      {
+        "label": "Artists working in one remote setup",
+        "before": "5",
+        "after": "25",
+        "ratio": null
+      }
+    ],
+    "seeResults": "See results",
+    "beforeAfter": [
+      "Before",
+      "After"
+    ],
+    "personShort": [
+      "Chris John Dębski",
+      "Technology consultant, founder of toumé"
+    ]
   }
 };
 const svg = content => `<svg viewBox="0 0 500 390" aria-hidden="true" focusable="false">${content}</svg>`;
@@ -426,12 +510,13 @@ if(['','index.html','alternative.html'].includes(urlLanguage))language='en';
 const main=document.querySelector('#story');
 let active=0;
 let observer;
-const hashes=['welcome','conversation','understand','design','method','implement','services'];
+const hashes=['welcome','results','conversation','understand','design','method','implement','services'];
 const film={
   pl:{play:'Obejrzyj film',caption:'Agenci AI do rutynowej pracy. Film po angielsku z polskimi napisami.',label:'Film: agenci AI do rutynowej pracy'},
   en:{play:'Watch the film',caption:'AI agents for routine work, in 85 seconds.',label:'Film: AI agents for routine work'}
 };
 function filmPlayer(){const f=film[language];return `<figure class="film"><div class="film-frame"><video id="film" controls playsinline preload="none" width="1920" height="1080" poster="/video/toume-film.webp" aria-label="${f.label}"><source src="/video/toume-film.mp4" type="video/mp4">${['en','pl'].map(code=>`<track kind="subtitles" src="/video/captions-${code}.vtt" srclang="${code}" label="${code==='pl'?'Polski':'English'}"${code==='pl'&&language==='pl'?' default':''}>`).join('')}</video><button type="button" class="film-play" id="film-play" hidden><span class="film-icon" aria-hidden="true"></span><span>${f.play}</span><span class="film-time">1:25</span></button></div><p class="film-caption">${f.caption}</p></figure>`;}
+function resultsPanel(t){return `<ul class="results">${t.results.map(item=>`<li><p class="result-label">${item.label}</p><p class="result-values"><span class="result-before"><span class="visually-hidden">${t.beforeAfter[0]}: </span>${item.before}</span><span class="result-arrow" aria-hidden="true">→</span><strong><span class="visually-hidden">${t.beforeAfter[1]}: </span>${item.after}</strong></p><div class="result-bar${item.ratio===null?' is-growth':''}" aria-hidden="true"><span style="width:${item.ratio===null?100:Math.max(1,item.ratio*100)}%"></span></div></li>`).join('')}</ul>`;}
 function setupFilm(){
   const video=document.querySelector('#film'),button=document.querySelector('#film-play');
   video.controls=false;button.hidden=false;
@@ -444,7 +529,7 @@ function updateControls(index){
   document.querySelector('#current').textContent=String(index+1).padStart(2,'0');
   document.querySelector('#progress-fill').style.width=`${(index+1)/storyCopy[language].scenes.length*100}%`;
   document.querySelector('#back').disabled=index===0;
-  document.querySelector('#next [data-ui]').textContent=index===6?storyCopy[language].restart:storyCopy[language].next;
+  document.querySelector('#next [data-ui]').textContent=index===7?storyCopy[language].restart:storyCopy[language].next;
   document.querySelectorAll('.scene').forEach((section,i)=>section.classList.toggle('is-active',i===index));
 }
 function frameScene(section, behavior='instant'){
@@ -501,16 +586,17 @@ function render(preserve=false){
       ${scene.badge?`<p class="remote-badge">${scene.badge}</p>`:''}
       ${scene.supporting?`<p class="scene-aside">${scene.supporting}</p>`:''}
       <p class="scene-aside">${scene.aside}</p>
+      ${i===7?`<div class="person-strip"><img src="/ja.webp" width="800" height="800" loading="lazy" decoding="async" alt="${t.labels.portrait}"><p><strong>${t.personShort[0]}</strong><span>${t.personShort[1]}</span></p></div>`:''}
       <div class="slide-actions">
-        ${i<6?`<a class="scene-link" href="#${hashes[i+1]}" data-next-scene="${i+1}"><span>${i===0?t.start:t.next}</span><span aria-hidden="true">→</span></a>`:`<button type="button" class="scene-link person-toggle" id="person-toggle" aria-expanded="false" aria-controls="krzysztof"><span>${t.personLabel}</span><span class="toggle-symbol" aria-hidden="true">+</span></button><a class="scene-link" href="/${language}/contact/"><span>${t.talk}</span><span aria-hidden="true">↗</span></a>`}
-        ${i===0?'':`<button type="button" class="scene-link info-toggle" data-info="${i}" aria-expanded="false" aria-controls="info-${i}"><span>${language==='pl'?'Rozwiń':'Expand'}</span><span class="toggle-symbol" aria-hidden="true">+</span></button>`}
+        ${i===0?`<a class="scene-button" href="/${language}/contact/"><span>${t.talk}</span><span aria-hidden="true">↗</span></a>`:''}${i<7?`<a class="scene-link" href="#${hashes[i+1]}" data-next-scene="${i+1}"><span>${i===0?t.seeResults:t.next}</span><span aria-hidden="true">→</span></a>`:`<a class="scene-button" href="/${language}/contact/"><span>${t.talk}</span><span aria-hidden="true">↗</span></a><button type="button" class="scene-link person-toggle" id="person-toggle" aria-expanded="false" aria-controls="krzysztof"><span>${t.personLabel}</span><span class="toggle-symbol" aria-hidden="true">+</span></button>`}
+        ${[0,1,5,7].includes(i)?'':`<button type="button" class="scene-link info-toggle" data-info="${i}" aria-expanded="false" aria-controls="info-${i}"><span>${language==='pl'?'Rozwiń':'Expand'}</span><span class="toggle-symbol" aria-hidden="true">+</span></button>`}
       </div>
-      ${i===6?personDisclosure(t):''}
+      ${i===7?personDisclosure(t):''}
     </div>
-    <div class="scene-info" id="info-${i}">${i===4?`<div class="method-panel"><ol class="method-steps">${t.methodSteps.map((step,index)=>`<li><span class="method-number">0${index+1} /</span><div><h3>${step.title}</h3><p>${step.description}</p></div></li>`).join('')}</ol><p class="method-framework"><strong>UADIR</strong>: ${scene.detail}</p></div>`:i===6?`<div class="engagement-panel">
+    <div class="scene-info${[0,1,5,7].includes(i)?' is-open':''}" id="info-${i}">${i===5?`<div class="method-panel"><ol class="method-steps">${t.methodSteps.map((step,index)=>`<li><span class="method-number">0${index+1} /</span><div><h3>${step.title}</h3><p>${step.description}</p></div></li>`).join('')}</ol><p class="method-framework"><strong>UADIR</strong>: ${scene.detail}</p></div>`:i===7?`<div class="engagement-panel">
       <dl class="consulting-services" aria-label="${scene.kicker}">${t.services.map((service,index)=>`<div><dt><a href="/${language}/${['technology-consulting','technology-audit','systems-process-mapping','workflows-pipelines','automation-ai','implementation-support'][index]}/">${service.title}</a></dt><dd>${service.description}</dd></div>`).join('')}</dl>
 
-    </div>`:i===0?filmPlayer():`<figure class="diagram">${diagram(i,t.labels)}</figure>`}</div>
+    </div>`:i===0?filmPlayer():i===1?resultsPanel(t):`<figure class="diagram">${diagram(i-1,t.labels)}</figure>`}</div>
   </section>`).join('');
 
   const profile=document.querySelector('#krzysztof');
@@ -552,7 +638,7 @@ function render(preserve=false){
     document.fonts?.ready.then(()=>frameScene(section));
   });
 }
-document.querySelector('#next').addEventListener('click',()=>goTo(active===6?0:active+1,true));
+document.querySelector('#next').addEventListener('click',()=>goTo(active===7?0:active+1,true));
 document.querySelector('#back').addEventListener('click',()=>goTo(Math.max(0,active-1),true));
 document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>{language=button.dataset.lang;try{localStorage.setItem('toume-language',language);}catch{}location.href=`/${language}/${location.hash}`;}));
 window.addEventListener('hashchange',()=>{const index=hashes.indexOf(location.hash.slice(1));if(index>=0)goTo(index);});

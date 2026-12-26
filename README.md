@@ -1,6 +1,6 @@
 # toumé · toume.org
 
-A bilingual technology consulting website with a guided, seven-screen introduction, a warm charcoal/terracotta palette, and a separate contact page. Polish introduces Krzysztof; English introduces Chris.
+A bilingual technology consulting website with a guided, eight-screen introduction, a warm charcoal/terracotta palette, and a separate contact page. Polish introduces Krzysztof; English introduces Chris.
 
 ## Local development
 
@@ -14,7 +14,7 @@ npm run build
 
 Open http://localhost:3000/en/ or http://localhost:3000/pl/ for the localized guided site. Development now builds and serves `dist/`, matching deployment. `/` serves the English homepage with canonical `/en/`.
 
-The build generates 18 localized pages: home, six service pages, about and contact in each language. Their HTML includes the page content before JavaScript runs. Service content is maintained in `seo-content.mjs`; `seo-build.mjs` generates the localized pages, canonical and hreflang links, JSON-LD, sitemap.xml and robots.txt. Browser enhancement retains the seven-slide navigation and mobile expand controls. Language links lead to separate URLs.
+The build generates 18 localized pages: home, six service pages, about and contact in each language. Their HTML includes the page content before JavaScript runs. Service content is maintained in `seo-content.mjs`; `seo-build.mjs` generates the localized pages, canonical and hreflang links, JSON-LD, sitemap.xml and robots.txt. Browser enhancement retains the eight-slide navigation and mobile expand controls. Language links lead to separate URLs.
 
 Run `npm run test:seo` to build and validate H1 counts, canonical and alternate language links, internal links, JSON-LD syntax and preservation of Google's verification file. CI runs this validation after building. `SEO-90-DAYS.md` records the editorial and measurement plan; unpublished Insights articles are not included in the sitemap.
 
