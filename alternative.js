@@ -349,7 +349,6 @@ function resultsPanel(t){return `<ul class="step-results">${t.results.map(item=>
 function methodRail(t,current){return `<ol class="method-rail" aria-label="${t.method}">${t.stages.map((name,k)=>`<li${k+3===current?' class="is-current"':''}><a href="#${steps[k+3]}" data-step="${k+3}" aria-label="${name}"${k+3===current?' aria-current="step"':''}><span class="rail-letter">${name[0]}</span><span class="rail-rest">${name.slice(1)}</span></a></li>`).join('')}</ol>`;}
 function stepExtra(t,i){
   const talk=`<a class="scene-button" href="/${language}/contact/"><span>${t.call}</span><span aria-hidden="true">↗</span></a>`;
-  if(i===0)return `<div class="step-actions-row">${talk}</div>`;
   if(i===8)return `<div class="step-actions-row">${talk}<a class="scene-link" href="/${language}/about/"><span>${t.about}</span><span aria-hidden="true">→</span></a></div>`;
   const step=t.steps[i];
   return step.scope?`<p class="step-scope">${i>2?`<span>${t.scope}:</span> `:''}${step.scope}</p>`:'';
