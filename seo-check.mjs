@@ -51,7 +51,7 @@ const sitemap=await readFile(new URL('sitemap.xml',root),'utf8');
 assert((await readFile(new URL('404.html',root),'utf8')).includes('noindex'),'A noindex 404 page is required.');
 for(const asset of ['favicon.ico','favicon.svg','apple-touch-icon.png','og-image.png','ja.webp','fonts/manrope-latin.woff2','fonts/manrope-latin-ext.woff2'])await readFile(new URL(asset,root));
 const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-assert.equal(urls.length,2*(services.length+3));
+assert.equal(urls.length,2*(services.length+4));
 for(const url of urls){
  const path=new URL(url).pathname;const lang=path.split('/')[1];const html=await readFile(new URL(path.slice(1)+'index.html',root),'utf8');
  assert(html.includes(`<html lang="${lang}">`),url);

@@ -7,7 +7,7 @@
                     "dev":  "node build.mjs \u0026\u0026 node server.mjs",
                     "start":  "node build.mjs \u0026\u0026 node server.mjs",
                     "build":  "node build.mjs",
-                    "check":  "node --check app.js \u0026\u0026 node --check alternative.js \u0026\u0026 node --check thanks.js \u0026\u0026 node --check brand.js \u0026\u0026 node --check server.mjs \u0026\u0026 node --check build.mjs \u0026\u0026 node --check seo-build.mjs \u0026\u0026 node --check seo-content.mjs \u0026\u0026 node --check seo.js \u0026\u0026 node --check navigation.js \u0026\u0026 node --check viewers.js \u0026\u0026 node --check viewer-core.js \u0026\u0026 node --check viewer-models.mjs \u0026\u0026 node --check viewer-build.mjs",
+                    "check":  "node --check app.js \u0026\u0026 node --check alternative.js \u0026\u0026 node --check thanks.js \u0026\u0026 node --check brand.js \u0026\u0026 node --check server.mjs \u0026\u0026 node --check build.mjs \u0026\u0026 node --check seo-build.mjs \u0026\u0026 node --check seo-content.mjs \u0026\u0026 node --check seo.js \u0026\u0026 node --check navigation.js \u0026\u0026 node --check viewers.js \u0026\u0026 node --check viewer-core.js \u0026\u0026 node --check viewer-models.mjs \u0026\u0026 node --check viewer-build.mjs \u0026\u0026 node --check ai-costs.mjs \u0026\u0026 node --check ai-costs.js",
                     "test:seo":  "node build.mjs \u0026\u0026 node seo-check.mjs"
                 }
 }

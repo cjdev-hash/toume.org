@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { buildSeo } from './seo-build.mjs';
 
 // Only these files are published. Briefs, tooling, and the classic design stay out.
-const assets = ['alternative.css', 'alternative.js', 'app.js', 'brand.css', 'brand.js', 'seo.css', 'seo.js', 'navigation.js', 'viewers.css', 'viewers.js', 'viewer-core.js', 'ja.webp', 'og-image.png', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'CNAME', 'thanks.html', 'thanks.js', 'google4ac4dc9bc8f1ae26.html'];
+const assets = ['alternative.css', 'alternative.js', 'app.js', 'brand.css', 'brand.js', 'seo.css', 'seo.js', 'navigation.js', 'viewers.css', 'viewers.js', 'viewer-core.js', 'ja.webp', 'og-image.png', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'CNAME', 'thanks.html', 'thanks.js', 'ai-costs.css', 'ai-costs.js', 'google4ac4dc9bc8f1ae26.html'];
 const output = new URL('./dist/', import.meta.url);
 await mkdir(output, { recursive: true });
 const expected = new Set([...assets, 'logo', 'fonts', 'video', 'en', 'pl', '404.html', 'robots.txt', 'sitemap.xml', 'index.html', 'contact.html', 'alternative.html', '.nojekyll']);
