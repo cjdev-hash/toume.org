@@ -1,0 +1,21 @@
+/* AI cost report: the film's terracotta panel with revenue bars that AI eats into. */
+.eat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 56px;align-items:center;margin:44px 0 0;padding:44px 48px 36px;background:#9f513a;color:#f0ebe0;border-radius:3px}
+.eat p{margin:0;color:inherit;max-width:none}
+.eat-client{font-size:19px;font-weight:600}
+.eat-number{font-size:clamp(88px,12vw,148px);font-weight:700;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.eat-label{font-size:19px;font-weight:600}
+.eat-sum{font-size:16px;margin-top:4px!important}
+.eat-advice{display:inline-block;margin-top:22px!important;padding:9px 14px;background:#2c383e;font-size:15px;font-weight:600;border-radius:3px}
+.eat-rows{display:grid;gap:4px}
+.eat-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;width:100%;padding:12px 14px 14px;border:0;border-radius:3px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.eat-row:hover{background:#2c383e33}.eat-row[aria-pressed=true]{background:#2c383e66}
+.eat-row:focus-visible{outline:2px solid #f0ebe0;outline-offset:2px}
+.eat-name{font-size:16px;font-weight:600}.eat-share{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.eat-track{grid-column:1/-1;display:block}
+.eat-bar{display:block;position:relative;height:26px;background:#f0ebe0;overflow:hidden;transform-origin:left;animation:eat-grow .8s cubic-bezier(.2,.8,.2,1) both}
+.eat-bite{position:absolute;inset:0 -1px 0 auto;background:#2c383e;transform-origin:right;animation:eat-bite .9s .7s cubic-bezier(.6,0,.2,1) both}
+.eat figcaption{grid-column:1/-1;font-size:13px}
+.eat+.service-offer{margin-top:44px}.eat-privacy{margin:26px 0 0;font-size:15px;color:var(--muted)}
+@keyframes eat-grow{from{transform:scaleX(0)}}@keyframes eat-bite{from{transform:scaleX(0)}}
+@media(max-width:760px){.eat{grid-template-columns:minmax(0,1fr);gap:26px;margin-inline:-14px;padding:28px 22px 22px}.eat-row{padding-inline:10px}.eat-rows{margin-inline:-10px}.eat-number{font-size:104px}}
+@media(prefers-reduced-motion:reduce){.eat-bar,.eat-bite{animation:none}}
